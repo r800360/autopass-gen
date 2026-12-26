@@ -184,7 +184,7 @@ def _visual_lead_candidates(
     *,
     lead_axis: float,
 ) -> List[Dict[str, Any]]:
-    """Unmatched vision front label near lead axis — not rear-tagged."""
+    """Unmatched vision front label near lead axis, not rear-tagged."""
     out: List[Dict[str, Any]] = []
     for c in classified:
         if c.get("matched_actor") is not None:
@@ -405,7 +405,7 @@ def resolve_lead_front_gap(
             meta["raw_detection_label"] = None
             meta["matched_actor_for_detection"] = None
             meta["raw_depth_m"] = None
-            # Closest mislabeled detection is diagnostic only — never accepted for front
+            # Closest mislabeled detection is diagnostic only - never accepted for front
             if classified:
                 nearest = min(classified, key=lambda c: abs(float(c.get("depth_m", 999.0)) - lead_axis))
                 meta["nearest_detection_label"] = nearest.get("raw_position_label")

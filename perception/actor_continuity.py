@@ -134,7 +134,7 @@ def _allowed_motion_m(speed_mps: Optional[float], dt_s: float | None = None) -> 
 
 
 def _allowance_speed_mps(reported: Optional[float], commanded: float) -> float:
-    """Kinematic set_transform NPCs often report 0 m/s — use commanded step speed."""
+    """Kinematic set_transform NPCs often report 0 m/s, use commanded step speed."""
     rep = 0.0 if reported is None else float(reported)
     cmd = max(0.0, float(commanded))
     return max(rep, cmd, MIN_SPEED_EXPLAINS_JUMP_MPS)

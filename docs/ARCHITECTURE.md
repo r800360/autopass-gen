@@ -25,12 +25,12 @@ All Python entry points (`demo.py`, `autopass_langgraph_demo.py`, `agents/autopa
 `PassingDSL` is updated every cycle:
 
 - `mission`, `route`, `maneuver`
-- `perception_log` — one entry per tool call
-- `execution_log` — CARLA / kinematic feedback
-- `verification_log` — critic notes
-- `world_belief` — **post-step measured gaps** (`front_gap_m`, `rear_gap_m`, `oncoming_gap_m`)
-- `tools_completed` — tools run this cycle (replan clears; no prefilled queue)
-- `revision` — increments on replan
+- `perception_log` - one entry per tool call
+- `execution_log` - CARLA / kinematic feedback
+- `verification_log` - critic notes
+- `world_belief` - **post-step measured gaps** (`front_gap_m`, `rear_gap_m`, `oncoming_gap_m`)
+- `tools_completed` - tools run this cycle (replan clears; no prefilled queue)
+- `revision` - increments on replan
 
 ## Closed-loop belief (`autopass/belief.py`)
 
@@ -44,8 +44,8 @@ After each `execute` node:
 
 High-level tools the planner may invoke:
 
-- `capture_sensors` — multi-frame RGB / seg / depth burst
-- `measure_front_gap`, `measure_rear_gap`, `measure_oncoming` — prefer `world_belief` when fresh
+- `capture_sensors` - multi-frame RGB / seg / depth burst
+- `measure_front_gap`, `measure_rear_gap`, `measure_oncoming` - prefer `world_belief` when fresh
 - `check_kinematics`, `assess_traffic`
 
 ## Physical validation (`autopass/physics.py`)

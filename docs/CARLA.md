@@ -29,8 +29,8 @@ ImportError: ... egg is not a supported wheel on this platform
 |----------|--------|
 | Use py3.7 egg inside py3.10 `.venv` | **No** |
 | Skip egg, `pip install carla` on 3.10 | **No** for 0.9.15 (no matching pip wheel) |
-| **Sidecar** (py3.7 talks to CARLA, py3.10+ reads HTTP) | **Yes — recommended** |
-| Run entire project on py3.7 only | **No** — LangGraph/modern deps need 3.10+ |
+| **Sidecar** (py3.7 talks to CARLA, py3.10+ reads HTTP) | **Yes, recommended** |
+| Run entire project on py3.7 only | **No** - LangGraph/modern deps need 3.10+ |
 
 **You cannot choose “no egg” and still use CARLA 0.9.15** unless you replace it with a newer CARLA build that ships eggs/wheels for your Python version (different install).
 
@@ -38,7 +38,7 @@ ImportError: ... egg is not a supported wheel on this platform
 
 ## Recommended setup: CARLA sidecar (3 terminals)
 
-### Terminal 1 — CARLA simulator
+### Terminal 1 - CARLA simulator
 
 ```powershell
 C:\carla\CarlaUE4.exe
@@ -46,7 +46,7 @@ C:\carla\CarlaUE4.exe
 
 Wait until the town is loaded.
 
-### Terminal 2 — Capture server (Python 3.7)
+### Terminal 2 - Capture server (Python 3.7)
 
 Install Python 3.7 if needed, then:
 
@@ -58,7 +58,7 @@ py -3.7 scripts\carla_capture_server.py
 
 You should see: `Connected. GET /frame for rgb+seg+depth npz`
 
-### Terminal 3 — AutoPass (your `.venv`, Python 3.10+)
+### Terminal 3 - AutoPass (your `.venv`, Python 3.10+)
 
 ```powershell
 cd C:\Users\bsach\Documents\autopass-gen
@@ -108,7 +108,7 @@ Chase the CARLA window while it runs; open the MP4 afterward to review passing d
 
 ---
 
-## Without sidecar (single Python 3.7 only — not recommended)
+## Without sidecar (single Python 3.7 only - not recommended)
 
 Only if you run **everything** under `py -3.7` and install old LangGraph deps (fragile). Your project targets 3.10+; use the sidecar instead.
 
@@ -120,9 +120,9 @@ Only if you run **everything** under `py -3.7` and install old LangGraph deps (f
 |---------|-----|
 | `Connection refused` on 2000 | Start `CarlaUE4.exe` first |
 | `Connection refused` on 8201 | Start `carla_capture_server.py` with py3.7 |
-| `import carla` fails on 3.10 | Expected — use sidecar |
+| `import carla` fails on 3.10 | Expected, use sidecar |
 | Empty `car_distances` | Drive/spawn traffic in CARLA; ego may be alone |
-| Falls back to visual renderer | Sidecar down or `/frame` failed — check Terminal 2 |
+| Falls back to visual renderer | Sidecar down or `/frame` failed, check Terminal 2 |
 
 ---
 

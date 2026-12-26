@@ -49,7 +49,7 @@ def decide_baseline_action(
             return "pass"
         return "wait"
 
-    # ttc_only — fixed safety gate, no DSL revision
+    # ttc_only - fixed safety gate, no DSL revision
     safety = check_pass_safety_legacy(
         spec,
         world,

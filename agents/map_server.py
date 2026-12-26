@@ -1,5 +1,5 @@
 """
-Map Server — serves the SLAM map for the AutoPassing system.
+Map Server, serves the SLAM map for the AutoPassing system.
 =============================================================
 In the real system, the patrolling program builds the map and
 uploads it here via POST /map. The Navigate node pulls it via

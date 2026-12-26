@@ -6,7 +6,7 @@ Watch the agentic closed loop in CARLA with ego + overhead video.
 
 
 
-Hero pass mode (recommended for final presentation — full lane-change, overtake, merge-back):
+Hero pass mode (recommended for final presentation, full lane-change, overtake, merge-back):
 
   python demo_carla_watch.py --hero-pass --scenario clear_safe_pass_perception --policy autopass --urgency high
 
@@ -565,7 +565,7 @@ def main() -> None:
 
         world = initialize_world(spec)
         args.out_dir.mkdir(parents=True, exist_ok=True)
-        print("AutoPass CARLA closed-loop (agentic — vision-grounded pass/wait)")
+        print("AutoPass CARLA closed-loop (agentic, vision-grounded pass/wait)")
         print(f"  Family: {family} -> {spec.scenario_id}")
         print(f"  Policy: {args.policy}  Urgency: {args.urgency}")
         print(f"  Map: {spec.route.town}")

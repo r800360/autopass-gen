@@ -1,4 +1,4 @@
-"""Write CARLA connectivity probe results for the Cursor agent to read.
+"""Write CARLA connectivity probe results for later inspection.
 
 Run from your integrated terminal (Ctrl+J), not the agent shell:
 

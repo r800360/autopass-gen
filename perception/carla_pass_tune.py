@@ -93,7 +93,7 @@ def run_tune(*, trials: int, lane_threshold_m: float, total_max_s: float) -> int
     if tuner.best_score <= 0:
         print(
             "No successful profile (score <= 0). Parameter search cannot fix spawn geometry "
-            "or maneuver logic — fix those first. Do not set AUTOPASS_CARLA_USE_PROFILE=1.",
+            "or maneuver logic, fix those first. Do not set AUTOPASS_CARLA_USE_PROFILE=1.",
             flush=True,
         )
         return 1

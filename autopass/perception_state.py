@@ -1,5 +1,5 @@
 """
-Vision-only state for planning and safety — single source of truth.
+Vision-only state for planning and safety, single source of truth.
 
 Decisions must use ``world_belief`` and ``perception_log``; scenario ``VehicleSpec``
 distances/speeds are spawn/orchestration only, never pass/wait inputs.
@@ -280,7 +280,7 @@ def measured_gaps(dsl: PassingDSL) -> Dict[str, float]:
 
 
 def lead_speed_if_available(dsl: PassingDSL) -> Tuple[Optional[float], bool]:
-    """Lead speed from belief or latest capture burst — never raises."""
+    """Lead speed from belief or latest capture burst, never raises."""
     wb = dsl.world_belief
     lead = _float_or_none(wb.lead_speed_mps)
     if lead is None:
@@ -319,7 +319,7 @@ def measured_speeds(dsl: PassingDSL, world: WorldState) -> Dict[str, float]:
             lead = 4.0
             lead_ok = True
     if not lead_ok or lead is None:
-        raise InsufficientPerceptionError("lead speed not measured — run capture_sensors")
+        raise InsufficientPerceptionError("lead speed not measured, run capture_sensors")
     if not dsl.world_belief.front_valid:
         raise InsufficientPerceptionError("front lead not validated in world_belief")
     from autopass.pass_gates import rear_closing_from_log

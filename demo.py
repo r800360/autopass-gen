@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Student demo launcher — AutoPass integrated LangGraph + visual perception.
+Student demo launcher - AutoPass integrated LangGraph + visual perception.
 
 Production defaults: real OpenAI LLM + CARLA perception + vehicle control.
 Offline tests use AUTOPASS_TEST_MODE=1 (set automatically by pytest).

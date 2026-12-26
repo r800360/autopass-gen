@@ -450,7 +450,7 @@ def test_ego_lane_center_uses_travel_anchor_not_adjacent_lane():
     session._passing_wp = pw
     ego_loc = SimpleNamespace(x=0.0, y=0.0, z=0.3)
     ego = SimpleNamespace(get_location=lambda: ego_loc)
-    # Nearest-road projection snaps to passing lane center (~4.94m away) — wrong for travel-lane ego.
+    # Nearest-road projection snaps to passing lane center (~4.94m away) - wrong for travel-lane ego.
     wrong_wp = SimpleNamespace(lane_id=4, road_id=6, transform=SimpleNamespace(location=SimpleNamespace(x=0.0, y=4.94, z=0.0)))
     travel_wp = SimpleNamespace(lane_id=5, road_id=6, transform=SimpleNamespace(location=SimpleNamespace(x=0.0, y=0.0, z=0.0)))
     session.map = SimpleNamespace(get_waypoint=lambda loc, project_to_road=True: wrong_wp)

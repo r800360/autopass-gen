@@ -77,8 +77,8 @@ $env:AUTOPASS_CARLA_MAX_STEER = "0.16"
 
 ## Limits (honest)
 
-- NPCs are kinematic on waypoints, not Traffic Manager — good for reproducible demos, not full urban realism.
+- NPCs are kinematic on waypoints, not Traffic Manager, good for reproducible demos, not full urban realism.
 - One execute step ≈ 1 s of motion; a full pass takes **multiple** agent cycles (by design).
-- Perfect driving on all 18 maps would need map-specific tuning or a full local planner — out of scope for a 252D agentic stack demo.
+- Perfect driving on all 18 maps would need map-specific tuning or a full local planner, out of scope for a 252D agentic stack demo.
 
-The project vision stays: **vision-grounded, urgency-aware, critic-gated overtaking with a living DSL** — with a **safe enough** CARLA executor to make the loop credible on video.
+The project vision stays: **vision-grounded, urgency-aware, critic-gated overtaking with a living DSL**, with a **safe enough** CARLA executor to make the loop credible on video.

@@ -1,15 +1,15 @@
 """Clean, generalizable CARLA overtake driver.
 
 Design goals (why this module exists):
-  * Lane compliance BY CONSTRUCTION — steering always targets a real CARLA
+  * Lane compliance BY CONSTRUCTION, steering always targets a real CARLA
     lane-center waypoint (``map.get_waypoint`` + ``get_left_lane``/``get_right_lane``),
     so the ego can never cross five lanes or drive into a median/wall.
-  * Generalizable — the corridor finder works on ANY town because it reads the
+  * Generalizable, the corridor finder works on ANY town because it reads the
     actual road graph, not hand-tuned spawn ids.
-  * Vision-grounded, agentic decision — front/rear gaps come from semantic
+  * Vision-grounded, agentic decision, front/rear gaps come from semantic
     segmentation + metric depth (front and rear cameras); the pass/wait call is
     made by an LLM under deadline pressure, clamped by hard safety gates.
-  * Honest metrics — collision sensor + per-tick lane-deviation + off-road check.
+  * Honest metrics, collision sensor + per-tick lane-deviation + off-road check.
 
 This intentionally replaces the fragile axis/corridor control tangle. It is
 small and navigable on purpose.
@@ -134,7 +134,7 @@ def restore_world(world, prev) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Corridor finder — pick a long straight stretch with a same-direction
+# Corridor finder - pick a long straight stretch with a same-direction
 # adjacent lane. Map-agnostic: reads the road graph.
 # ---------------------------------------------------------------------------
 def _straight_len(carla, wp, step: float = 5.0, max_n: int = 60) -> float:
@@ -642,7 +642,7 @@ class OvertakeRun:
             behind = [d for d in rdets if 5.0 < d["median_depth"] < 75 and abs(d["lateral_m"]) < 5.0]
             if behind:
                 out["lead_behind_m"] = round(min(d["median_depth"] for d in behind), 1)
-        # measured lead speed (control bookkeeping; honest — from actor velocity)
+        # measured lead speed (control bookkeeping; honest - from actor velocity)
         lead = self.actors.get("lead")
         if lead is not None:
             out["lead_speed_mps"] = round(speed_mps(lead.get_velocity()), 1)
@@ -827,7 +827,7 @@ class OvertakeRun:
             target_speed = scn.ego_pass_mps
         elif self.phase == "merge_back":
             target_speed = scn.ego_cruise_mps
-        else:  # follow — ACC: hold a steady gap behind the slow lead
+        else:  # follow - ACC: hold a steady gap behind the slow lead
             target_speed = self._acc_target_speed(gaps)
 
         steer, head, lat = pure_pursuit_steer(
@@ -888,7 +888,7 @@ class OvertakeRun:
         elif self.phase == "overtake":
             # VISION sets the timing: the rear camera must confirm the just-overtaken lead is
             # clearly BEHIND us. A DETERMINISTIC safety precondition guarantees we are genuinely
-            # past the lead before merging (never cut in) — vision proposes, code verifies. A sim
+            # past the lead before merging (never cut in) - vision proposes, code verifies. A sim
             # upper-bound fallback ensures we can never overtake forever if vision misses.
             lead_behind = gaps.get("lead_behind_m")
             ego_past_lead = long_to_lead < -7.0          # ego clearly ahead of the lead (safety)

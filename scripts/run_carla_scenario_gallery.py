@@ -57,7 +57,7 @@ def main() -> int:
             continue
         spec = replace(demos[idx], route=replace(demos[idx].route, town=map_name))
         if idx == 6:
-            print("[gallery] skip demo_07 (perception hero — use demo_carla_watch --hero-pass separately)")
+            print("[gallery] skip demo_07 (perception hero, use demo_carla_watch --hero-pass separately)")
             continue
         sub = args.out_dir / spec.scenario_id
         sub.mkdir(parents=True, exist_ok=True)

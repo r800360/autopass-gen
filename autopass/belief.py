@@ -170,7 +170,7 @@ def observe_from_visual_frame(
     rgb, seg, depth, _ = render_sensor_frame(spec, world)
     from perception.carla_labels import carla_seg_to_car_distances
 
-    # visual labels differ — use visual_world extract
+    # visual labels differ - use visual_world extract
     depth_result = extract_depth_from_frame(seg, depth)
     car_distances = depth_result.get("car_distances", [])
     gaps = gaps_from_car_distances(car_distances)

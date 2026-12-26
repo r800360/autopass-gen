@@ -13,7 +13,7 @@ def _resolve_corridor_smoke_spec(*, legacy_spawn: bool = False) -> ScenarioSpec:
     """
     Scenario used to bootstrap during corridor smoke.
 
-    Default: demo_07 (perception / axis spawn, 32m lead) — matches carla_sensor_smoke.
+    Default: demo_07 (perception / axis spawn, 32m lead), matches carla_sensor_smoke.
     Legacy: demo_01 (corridor wp.next spawn only, ~16–22m lead cap).
     """
     from visual_world import curated_demo_scenarios
@@ -147,7 +147,7 @@ def run_diagnose(
         return 1
 
     print(
-        f"\nPASS: corridor diagnostics — {diag.valid_count if diag else '?'} valid candidates, "
+        f"\nPASS: corridor diagnostics - {diag.valid_count if diag else '?'} valid candidates, "
         f"chosen {report.summary_line()}",
         flush=True,
     )

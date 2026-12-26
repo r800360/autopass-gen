@@ -214,7 +214,7 @@ def print_lead_gap_summary_table() -> None:
     print("-" * len(header), flush=True)
     def _cell(val, width: int) -> str:
         if val is None:
-            return f"{'—':>{width}}"
+            return f"{'-':>{width}}"
         if isinstance(val, float):
             return f"{val:>{width}.2f}" if width > 6 else f"{val:>{width}.1f}"
         return f"{str(val):>{width}}"

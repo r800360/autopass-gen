@@ -2,7 +2,7 @@
 Ego-camera lane marking cues from CARLA Cityscapes semantic segmentation.
 
 Used during pass to detect when a lane line runs under the vehicle center (straddling)
-and to bias lateral steering toward the passing-lane center — vision only, no map privilege.
+and to bias lateral steering toward the passing-lane center, vision only, no map privilege.
 """
 from __future__ import annotations
 

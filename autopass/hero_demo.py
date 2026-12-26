@@ -1,5 +1,5 @@
 """
-CARLA hero pass demo — full LangGraph agentic loop with video and trace output.
+CARLA hero pass demo, full LangGraph agentic loop with video and trace output.
 
 Uses the same closed-loop path as demo_carla_watch.py --hero-pass (planner → tools →
 critic → CARLA VehicleControl → belief refresh), not a scripted pass FSM.

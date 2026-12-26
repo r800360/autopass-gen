@@ -1,4 +1,4 @@
-"""Localhost bridge so Cursor agent shell can run CARLA commands.
+"""Run CARLA commands through a local shell bridge.
 
 Start once per session from your integrated terminal (Ctrl+J), not the agent shell:
 
@@ -168,7 +168,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="CARLA localhost bridge for Cursor agent shell")
+    parser = argparse.ArgumentParser(description="CARLA localhost bridge for shell commands")
     parser.add_argument("--host", default=DEFAULT_HOST)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     args = parser.parse_args()

@@ -49,11 +49,11 @@ def _acquire_frame(spec: ScenarioSpec, world: WorldState) -> Tuple[np.ndarray, n
                     "Refusing synthetic fallback in production mode.\n  "
                     + diag
                 )
-            print("[CARLA] No frame from simulator — falling back to synthetic visual_world in test mode.")
+            print("[CARLA] No frame from simulator, falling back to synthetic visual_world in test mode.")
         except Exception as e:
             if not is_test_mode():
                 raise
-            print(f"[CARLA] Error: {e} — falling back to synthetic visual_world in test mode.")
+            print(f"[CARLA] Error: {e} - falling back to synthetic visual_world in test mode.")
     return render_sensor_frame(spec, world)[:3]
 
 
@@ -269,7 +269,7 @@ def capture_multi_frame_perception(
         from perception.carla_scenario import get_session
 
         session = get_session()
-        # Lead layout is fixed at bootstrap — restoring here teleports the lead on camera between bursts.
+        # Lead layout is fixed at bootstrap - restoring here teleports the lead on camera between bursts.
         if session.ready and last_depth_result is not None:
             try:
                 from autopass.perception_state import classify_car_distances
@@ -290,6 +290,6 @@ def capture_multi_frame_perception(
 
 
 def _lane_density(seg_result: dict, depth_result: dict) -> float:
-    """Cars in passing lane within 100m — used by traffic-check tool."""
+    """Cars in passing lane within 100m, used by traffic-check tool."""
     cars = [c for c in depth_result.get("car_distances", []) if c["median_depth"] < 100]
     return len(cars) * 4.5 / max(1.0, 100.0)

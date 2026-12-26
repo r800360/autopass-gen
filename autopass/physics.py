@@ -15,7 +15,7 @@ MIN_LEAD_GAP_M = 2.5
 def validate_logical_world(
     spec: ScenarioSpec, world: WorldState, *, perception_backend: str = "visual"
 ) -> List[str]:
-    """1D logical layout — overlaps only when actors share the same lane."""
+    """1D logical layout, overlaps only when actors share the same lane."""
     issues: List[str] = []
     use_carla_gaps = False
     if perception_backend == "carla":

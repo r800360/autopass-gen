@@ -1,4 +1,4 @@
-# AutoPass-Gen visual campaign — handoff (SUPERSEDED)
+# AutoPass-Gen visual campaign - handoff (SUPERSEDED)
 
 **This older handoff (the v50 / `visual_campaign` / `carla_control.build_vehicle_control` path) is
 superseded.** That control path steered the ego from custom "axis/corridor" geometry and drove
@@ -8,12 +8,12 @@ driver.
 ## Use this instead
 
 See **`docs/CLEAN_OVERTAKE_CAMPAIGN.md`**. Key files:
-- `perception/clean_overtake.py` — controller + vision + agentic decision + recording (small, navigable)
-- `scripts/run_overtake.py` — 20-scenario catalog + CLI (`--all`, `--scenario id[,id]`, `--mock`)
-- `scripts/make_montage.py` — 6-frame review montage
-- `scripts/build_reel.py` — stitch all clips into one presentation reel
+- `perception/clean_overtake.py` - controller + vision + agentic decision + recording (small, navigable)
+- `scripts/run_overtake.py` - 20-scenario catalog + CLI (`--all`, `--scenario id[,id]`, `--mock`)
+- `scripts/make_montage.py` - 6-frame review montage
+- `scripts/build_reel.py` - stitch all clips into one presentation reel
 
-Run through the CARLA bridge (unchanged — see below):
+Run through the CARLA bridge (unchanged, see below):
 ```powershell
 python scripts/carla_agent_exec.py --timeout 3600 -- "<venv>/python.exe" `
   scripts/run_overtake.py --all --out-dir runs/campaign_llm_v2

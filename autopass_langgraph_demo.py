@@ -1,5 +1,5 @@
 """
-AutoPass-Gen — agentic closed-loop entry point (re-exports).
+AutoPass-Gen, agentic closed-loop entry point (re-exports).
 
 All episodes use ``autopass.graph.run_agentic_episode`` (planner / tools / critic / DSL).
 """

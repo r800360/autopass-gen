@@ -265,7 +265,7 @@ def curated_demo_scenarios() -> List[ScenarioSpec]:
             weather=WeatherSpec(),
             sensor=SensorSpec(noise_std_m=0.05),
         ),
-        # --- Expanded credibility scenarios (demo_08+) — varied gaps, weather, urgency ---
+        # --- Expanded credibility scenarios (demo_08+) - varied gaps, weather, urgency ---
         ScenarioSpec(
             scenario_id="demo_08_urgent_wide_lead_pass",
             route=base_route,

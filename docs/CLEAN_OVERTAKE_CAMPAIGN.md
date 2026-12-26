@@ -1,4 +1,4 @@
-# Clean Overtake Campaign — vision-grounded agentic passing in CARLA
+# Clean Overtake Campaign - vision-grounded agentic passing in CARLA
 
 This is the current, supported path for generating presentation-grade overtake videos. It
 replaces the older `visual_campaign` / `carla_control.build_vehicle_control` path, whose
@@ -34,12 +34,12 @@ construction. Works on any CARLA town because it reads the real road graph.
 3. **Agentic decision layer** (`overtake_agent.py`, `AUTOPASS_AGENTIC=1`, default on). This is the
    "real claim": agency over *process*, not just wording. It is **not** a fixed pipeline.
    - **Planner (LLM, tool choice).** Each 0.5 s deliberation cycle, a real LLM
-     (`structured_invoke`, gpt-4o-mini, temp 0.4 — non-deterministic) chooses the *next tool* to
+     (`structured_invoke`, gpt-4o-mini, temp 0.4, non-deterministic) chooses the *next tool* to
      call from `{sense_front, sense_passing_lane, sense_rear, check_corridor, propose_pass, hold}`.
      The number and order of tool calls **vary per scene** (see any `trace.json`).
    - **Mutable DSL** (`ScenarioDSL`): a live belief + plan + memory state, updated iteratively as
      tools run. It tracks each belief's freshness, accumulates **memory** (critic denials, rejection
-     reasons, full tool history), and is revision-stamped — not just an input scenario.
+     reasons, full tool history), and is revision-stamped, not just an input scenario.
    - **Critic (deterministic verifier).** `propose_pass` is checked by a separate critic that
      verifies the hard gates **and** that the gating evidence was freshly consulted this cycle and
      the corridor geometry is verified. The LLM **cannot approve its own action**; a rejection is
@@ -96,10 +96,10 @@ and road type (same-direction multilane vs opposing-lane two-lane):
 
 - **s01–s15**: clean overtakes (incl. right-side pass, stalled lead, wet/hard-rain/sunset, slow farm
   vehicle on a country lane via the oncoming lane).
-- **s16, s18, s20**: correct declines — lead is not actually slow, keep lane.
-- **s17, s19**: dynamic safety passes — yield to fast rear traffic / wait for oncoming, then overtake
+- **s16, s18, s20**: correct declines, lead is not actually slow, keep lane.
+- **s17, s19**: dynamic safety passes, yield to fast rear traffic / wait for oncoming, then overtake
   once the hazard clears (driven by the critic reject -> re-sense -> approve loop).
-- **s21, s22, s23**: agency / realism showcases — live ambient Traffic-Manager traffic (s21, s22) and
+- **s21, s22, s23**: agency / realism showcases, live ambient Traffic-Manager traffic (s21, s22) and
   a slow heavy truck lead (s23).
 
 **Ambient traffic** (`ambient=N` on a scenario) spawns N Traffic-Manager vehicles kept out of the
@@ -109,22 +109,22 @@ junction-laced corridors make dense ambient unsafe, so ambient showcases run on 
 
 > Town02 and Town10HD were evaluated and dropped: Town02's short two-lane stretches collide at
 > junctions / block on roadside clutter; Town10HD's downtown is lined with parked-car props that
-> clutter the passing lane. Neither is a controller bug — they are just unsuitable venues.
+> clutter the passing lane. Neither is a controller bug, they are just unsuitable venues.
 
-## Results (agentic, real LLM, hi-res — `runs/campaign_agentic_v2`)
+## Results (agentic, real LLM, hi-res - `runs/campaign_agentic_v2`)
 
-**23/23 behaved correctly — 0 collisions, 0 off-road, max lane deviation <= 0.6 m everywhere.**
+**23/23 behaved correctly - 0 collisions, 0 off-road, max lane deviation <= 0.6 m everywhere.**
 Every pass/wait was produced by the live agentic loop (planner tool-choice + critic + mutable DSL,
 gpt-4o-mini @ temp 0.4, non-deterministic). The campaign logged **1142 LLM tool-calls total**, and
-the per-scenario deliberation depth varies with the scene — clean passes settle in ~6 cycles, a
-two-lane wait-for-oncoming took 17, and fast-lead declines deliberate the full clip (~32) — i.e. the
+the per-scenario deliberation depth varies with the scene, clean passes settle in ~6 cycles, a
+two-lane wait-for-oncoming took 17, and fast-lead declines deliberate the full clip (~32), i.e. the
 tool sequence is **not** fixed.
 
 - **15 clean overtakes** (s01–s15): Town04 highway (safe, stalled lead, wet, right-side, sunset,
   coastal-overcast), Town05 multi-lane arterial (×3), Town03 urban (×2), Town01 rural two-lane (×3
   incl. hard rain + slow farm vehicle on the oncoming lane).
 - **2 dynamic safety passes** (s17, s19): yield to fast rear traffic / wait for oncoming, then
-  overtake once the hazard clears — driven by the critic reject -> re-sense -> approve loop.
+  overtake once the hazard clears, driven by the critic reject -> re-sense -> approve loop.
 - **3 correct declines** (s16, s18, s20): lead is not actually slow -> keep lane safely.
 - **3 agency / realism showcases** (s21–s23): live ambient Traffic-Manager traffic (incl. a busy
   ~22-vehicle highway) and a slow heavy-truck lead, all overtaken cleanly.

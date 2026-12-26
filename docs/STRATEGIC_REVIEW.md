@@ -1,4 +1,4 @@
-# AutoPass-Gen — Strategic Review (May 2026)
+# AutoPass-Gen - Strategic Review (May 2026)
 
 This document reconstructs the system from first principles, assesses agenticity and determinism, explains why the underlying goal is not yet achieved in CARLA, and recommends engineering changes to **prove the research claim faster**.
 
@@ -48,17 +48,17 @@ A fixed rule fails because urgency, rear closing, oncoming, and kinematics inter
 ```
 Mission + deadline → urgency
         ↓
-Planner (LLM or rules) — next vision tool OR pass|wait|replan|abort_pass
+Planner (LLM or rules), next vision tool OR pass|wait|replan|abort_pass
         ↓
-Tool executor — capture_sensors, measure_*_gap, check_kinematics, assess_traffic
+Tool executor, capture_sensors, measure_*_gap, check_kinematics, assess_traffic
         ↓
-Critic (tools) — reject redundant / insufficient evidence
+Critic (tools), reject redundant / insufficient evidence
         ↓
-Critic (maneuver) — pass_gates + check_pass_safety on world_belief ONLY
+Critic (maneuver), pass_gates + check_pass_safety on world_belief ONLY
         ↓
-Executor — CARLA VehicleControl (prod) or kinematic step (test)
+Executor - CARLA VehicleControl (prod) or kinematic step (test)
         ↓
-observe_post_step — depth/seg → world_belief
+observe_post_step, depth/seg → world_belief
         ↓
 (replan loop or evaluate)
 ```
@@ -75,13 +75,13 @@ observe_post_step — depth/seg → world_belief
 | Simulation | `perception/carla_scenario.py`, `visual_world.py` | CARLA + synthetic renderer |
 | Perception | `perception/pipeline.py`, `perception/carla_labels.py`, `perception/carla_actor_association.py` | RGB/seg/depth → gaps |
 
-**Single graph:** All entry points (`demo.py`, `demo_carla_watch.py`, `agents/autopassing.py`, `autopass/hero_demo.py`) converge on `autopass/graph.py`. There is no separate “paper pipeline” anymore — good for claim coherence.
+**Single graph:** All entry points (`demo.py`, `demo_carla_watch.py`, `agents/autopassing.py`, `autopass/hero_demo.py`) converge on `autopass/graph.py`. There is no separate “paper pipeline” anymore, good for claim coherence.
 
 ---
 
 ## 3. Is the system agentic?
 
-**Verdict: hybrid agentic by design — not fully autonomous, and that is defensible.**
+**Verdict: hybrid agentic by design, not fully autonomous, and that is defensible.**
 
 | Component | Agentic? | Mechanism |
 |-----------|----------|-----------|
@@ -92,9 +92,9 @@ observe_post_step — depth/seg → world_belief
 | Perception | **No** | Seg + depth geometry |
 | `assess_traffic`, target speed | **Hybrid** | LLM + measured gaps |
 
-**Test mode (`AUTOPASS_TEST_MODE=1`):** Rule planner simulates agency; graph topology preserved. **216/217 pytest cases pass** — the **decision architecture is proven offline**.
+**Test mode (`AUTOPASS_TEST_MODE=1`):** Rule planner simulates agency; graph topology preserved. **216/217 pytest cases pass**, the **decision architecture is proven offline**.
 
-**What “agentic” means for the paper:** The LLM is the **orchestrator** of evidence gathering and contextual judgment; code owns **measurement and veto**. That is the research claim — not emergent end-to-end driving.
+**What “agentic” means for the paper:** The LLM is the **orchestrator** of evidence gathering and contextual judgment; code owns **measurement and veto**. That is the research claim, not emergent end-to-end driving.
 
 ---
 
@@ -106,7 +106,7 @@ observe_post_step — depth/seg → world_belief
 |-----------|----------------|
 | pass_gates, critic, safety | Yes, given same `world_belief` + summary |
 | Rule planner (mock LLM) | Yes |
-| Production LLM (T=0.4) | No — stochastic tool/maneuver choice |
+| Production LLM (T=0.4) | No, stochastic tool/maneuver choice |
 | CARLA sync + fixed Δt=0.05 | Repeatable *if* spawn and tick order fixed |
 | Corridor scan / spawn index | Can vary with map geometry |
 | Offline kinematic world | Largely yes |
@@ -129,7 +129,7 @@ The **architecture matches the claim**. Failure is **integration and proof surfa
 | **P1** | Control complexity | Lane departure, incomplete pass FSM, `pass_attempt_failed_control` |
 | **P2** | SSOT leaks | Axis-gap fallback in `carla_actor_association.py`; critic accepts axis gap when speed missing; `AUTOPASS_DECISION_ORACLE` in test |
 | **P2** | Engineering surface area | ~3k lines in `carla_scenario.py` alone; days spent on spawn not on claim |
-| **P3** | Stale docs | `docs/PROJECT_STORY.md` still says CARLA does not use VehicleControl — outdated |
+| **P3** | Stale docs | `docs/PROJECT_STORY.md` still says CARLA does not use VehicleControl, outdated |
 
 ### 5.2 The closed loop (what must work once)
 
@@ -142,7 +142,7 @@ capture_sensors → world_belief.front_gap_m validated
 → route_completed, no collision
 ```
 
-Any break in this chain produces `wait_success`, `perception_insufficient`, or `control_lane_departure` — which is what you are seeing in CARLA runs.
+Any break in this chain produces `wait_success`, `perception_insufficient`, or `control_lane_departure` - which is what you are seeing in CARLA runs.
 
 ### 5.3 What offline tests already prove
 
@@ -170,14 +170,14 @@ Any break in this chain produces `wait_success`, `perception_insufficient`, or `
 - **Non-determinism** without frozen layout
 - **Windows/Python 3.10** wheel friction
 - **Semantic quality** and **640×256** resolution make association hard
-- **No native “overtake benchmark”** — you built one from scratch
+- **No native “overtake benchmark”**. You built one from scratch
 
 ### 6.3 Alternatives (honest comparison)
 
 | Simulator | Fit for claim | Speed to demo | Notes |
 |-----------|---------------|---------------|-------|
 | **visual_world (in-repo)** | Proves decision + traces; weak “on road” | **Fastest** | Already 216 tests green |
-| **CARLA (frozen corridor)** | Full pixel + physics claim | Medium | Keep — but freeze one scene |
+| **CARLA (frozen corridor)** | Full pixel + physics claim | Medium | Keep, but freeze one scene |
 | **MetaDrive** | RL-friendly, weaker seg/depth story | Fast loops | Harder to defend “seg+depth only” |
 | **Isaac Sim** | High fidelity | Slow setup | Overkill for course timeline |
 | **nuPlan** | Planning metrics | No low-level pass control | Wrong layer |
@@ -185,7 +185,7 @@ Any break in this chain produces `wait_success`, `perception_insufficient`, or `
 
 ### 6.4 Recommendation
 
-**Do not abandon CARLA** — it is the right long-term validator for the pixel-grounded claim.
+**Do not abandon CARLA**, it is the right long-term validator for the pixel-grounded claim.
 
 **Do decouple proof from CARLA for the next 72 hours:**
 
@@ -212,8 +212,8 @@ Trying to prove the full claim only through live CARLA corridor discovery is why
 ### 7.2 Two-track development
 
 ```text
-Track A — Proof (synthetic):  demo.py --mode multi_agent + trace JSON + side-by-side panels
-Track B — Validation (CARLA):   frozen spawn → green smoke → one successful hero pass on video
+Track A - Proof (synthetic):  demo.py --mode multi_agent + trace JSON + side-by-side panels
+Track B - Validation (CARLA):   frozen spawn → green smoke → one successful hero pass on video
 ```
 
 Merge tracks only after Track B step 1 (spawn + perception stable) is green.
@@ -223,7 +223,7 @@ Merge tracks only after Track B step 1 (spawn + perception stable) is green.
 - No LiDAR/radar in decision path (ablation only)
 - No Traffic Manager random traffic on hero scenarios
 - No privileged gap injection in planner/critic (`AUTOPASS_DECISION_ORACLE=0` in all demos)
-- No scripted pass FSM bypassing planner/critic (hero_demo already uses full graph — keep it that way)
+- No scripted pass FSM bypassing planner/critic (hero_demo already uses full graph, keep it that way)
 
 ### 7.4 Demo package that “shows off” the claim
 
@@ -241,33 +241,33 @@ Items 1–4 can ship from **visual_world** before CARLA is perfect. Item 5 is th
 
 ## 8. Strategic roadmap (ordered)
 
-### Phase 0 — Today (unblock perception)
+### Phase 0 - Today (unblock perception)
 
 - Run smokes: `python -m perception.carla_sensor_smoke`, `python -m perception.carla_corridor_smoke --diagnose`
-- Fix the 1 failing control test (`test_carla_control_logic.py`) — control semantics drift
+- Fix the 1 failing control test (`test_carla_control_logic.py`), control semantics drift
 - Confirm `AUTOPASS_DECISION_ORACLE=0`, focal length uses actual camera width (`pipeline.camera_focal_px`)
 
-### Phase 1 — Proof without CARLA (2–3 days)
+### Phase 1 - Proof without CARLA (2–3 days)
 
 - Record `demo.py --mode multi_agent` for `clear_safe_pass` × low/high urgency
 - Generate trace overlay panel in `carla_recorder` or post-process script
 - Run `python -m autopass.benchmark --policies no_pass,aggressive,autopass` in test mode → Pareto figure for paper
 
-### Phase 2 — Frozen CARLA hero (3–5 days)
+### Phase 2 - Frozen CARLA hero (3–5 days)
 
 - Replace corridor scan for hero with **fixed transforms** on Town04
 - `AUTOPASS_MOCK_LLM=1` until one clean pass video
 - Metric: `failure_taxonomy == none` or `pass_attempt_success`
 
-### Phase 3 — Full claim (1 week)
+### Phase 3 - Full claim (1 week)
 
 - `AUTOPASS_MOCK_LLM=0` on same frozen scene
 - Report `metrics.agency`: `execute_vision_front_steps` > 0, `execute_axis_front_steps` == 0
 - North-star on hero: route + pass + no collision
 
-### Phase 4 — Differentiation (paper)
+### Phase 4 - Differentiation (paper)
 
-- Failure taxonomy figure (why passes fail — unique vs end-to-end AD)
+- Failure taxonomy figure (why passes fail, unique vs end-to-end AD)
 - Agency ablation on frozen belief log
 - Urgency-conditioned pass rate vs baselines
 
@@ -279,10 +279,10 @@ Items 1–4 can ship from **visual_world** before CARLA is perfect. Item 5 is th
 |----------|--------|
 | What problem? | Urgent, safe, vision-grounded overtaking with inspectable reasoning |
 | How? | LangGraph + vision tools + deterministic critic/gates + execute + belief refresh |
-| Agentic? | **Hybrid** — LLM orchestrates; safety and control are deterministic |
-| Deterministic? | **Partial** — gates yes; LLM and spawn variability no |
+| Agentic? | **Hybrid** - LLM orchestrates; safety and control are deterministic |
+| Deterministic? | **Partial**, gates yes; LLM and spawn variability no |
 | Why failing in CARLA? | Spawn/perception/control integration, not graph design |
-| Is architecture right? | **Yes** — 216 offline tests support it |
+| Is architecture right? | **Yes** - 216 offline tests support it |
 | Is CARLA ideal? | **Yes for final claim**, **no as the only proof path** |
 | Fastest path to demo? | Synthetic traces + frozen CARLA corridor + HUD burn-in |
 | Unique claim achievable? | **Yes**, if SSOT holds in CARLA and one hero pass closes the loop on video |

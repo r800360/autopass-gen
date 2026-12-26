@@ -69,7 +69,7 @@ class ManeuverPlan:
 
 @dataclass
 class ExecutionRecord:
-    """Feedback from CARLA VehicleControl or kinematic step — observed by critic."""
+    """Feedback from CARLA VehicleControl or kinematic step, observed by critic."""
     action: str
     mode: str
     summary: str
@@ -86,7 +86,7 @@ class ActorBelief:
 
 @dataclass
 class WorldBelief:
-    """Mutable world estimate — updated after each execute from CARLA/visual depth."""
+    """Mutable world estimate, updated after each execute from CARLA/visual depth."""
 
     source: str = "initial"
     t_s: float = 0.0
@@ -131,7 +131,7 @@ def update_world_belief(
 
 @dataclass
 class PassingDSL:
-    """Living plan document — revision increments on each replan."""
+    """Living plan document, revision increments on each replan."""
 
     mission: MissionSpec
     route: RoutePlan = field(default_factory=RoutePlan)

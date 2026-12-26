@@ -1,4 +1,4 @@
-"""Pass decision gates — shared by planner, critic context, and trace."""
+"""Pass decision gates, shared by planner, critic context, and trace."""
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Tuple
@@ -20,7 +20,7 @@ BURST_REAR_CLOSING_ABS_MAX_MPS = 25.0
 
 
 def rear_closing_from_log(dsl: PassingDSL) -> Tuple[float, bool, str]:
-    """Trusted rear closing for safety/planner — ignores burst artifacts."""
+    """Trusted rear closing for safety/planner, ignores burst artifacts."""
     for rec in reversed(dsl.perception_log):
         if rec.tool != "capture_sensors":
             continue
@@ -243,7 +243,7 @@ def evaluate_pass_gates(
 
     if slow_lead_ok:
         motivations.append(
-            "stationary_or_slow_lead_ahead — pass when front/rear/topology/kinematics are safe"
+            "stationary_or_slow_lead_ahead, pass when front/rear/topology/kinematics are safe"
         )
     if front_gap_ok and front_gap is not None:
         motivations.append(f"sufficient_front_gap_{front_gap:.0f}m")

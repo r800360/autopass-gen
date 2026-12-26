@@ -53,7 +53,7 @@ def main() -> None:
         print(f"   FAIL: {e}")
         print("   Fix: start CarlaUE4.exe and wait for the town to load.")
         sys.exit(1)
-    print(f"   OK — server version: {ver}")
+    print(f"   OK, server version: {ver}")
 
     print("3) Loading Town04 and spawning ego ...")
     from visual_world import curated_demo_scenarios, initialize_world
@@ -64,7 +64,7 @@ def main() -> None:
     world = initialize_world(spec)
     os.environ["AUTOPASS_PERCEPTION_BACKEND"] = "carla"
     if bootstrap_carla_scenario(spec, world, map_name="Town04"):
-        print("   OK — you should SEE vehicles in the CARLA window.")
+        print("   OK, you should SEE vehicles in the CARLA window.")
         print("   Press Ctrl+C when done; actors will be destroyed.")
         try:
             import time

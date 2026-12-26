@@ -1,4 +1,4 @@
-# Production showcase batch — one MP4 per scenario family (real LLM + CARLA).
+# Production showcase batch - one MP4 per scenario family (real LLM + CARLA).
 # Usage (from repo root, CARLA running):
 #   .\.venv\Scripts\activate
 #   $env:OPENAI_API_KEY = "<your-key>"

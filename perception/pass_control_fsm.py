@@ -1,5 +1,5 @@
 """
-Bounded CARLA pass execution FSM — lane-target invariants and safe abort.
+Bounded CARLA pass execution FSM, lane-target invariants and safe abort.
 
 Used by ``execute_vehicle_step`` when action is pass or when aborting an active pass.
 """
@@ -30,7 +30,7 @@ PassFsmPhase = Literal[
 MANEUVER_STARTED_SHIFT_FRAC = 0.22
 # Max distance from both curated lane centers before control_failure.
 MULTI_LANE_FAIL_MULT = 1.65
-# Longitudinal (travel-axis) floor during early pass — not camera depth gap.
+# Longitudinal (travel-axis) floor during early pass - not camera depth gap.
 EMERGENCY_LONGITUDINAL_GAP_M = 12.0
 
 
@@ -605,7 +605,7 @@ def advance_pass_fsm(
             st.target_lane_source = "passing_lane"
             return st
         committed = lateral_latched or bool(getattr(session, "_pass_corridor_committed", False))
-        # Wide lateral offsets are expected right after axis-ahead merge trigger — do not bounce to overtake.
+        # Wide lateral offsets are expected right after axis-ahead merge trigger - do not bounce to overtake.
         if (
             not committed
             and not ahead_axis
@@ -704,7 +704,7 @@ def pass_control_tick(
             if lateral_commit:
                 if not st.maneuver_started:
                     st.maneuver_started = True
-                # Advance FSM even when planner says "wait" — otherwise overtake→merge_back
+                # Advance FSM even when planner says "wait" - otherwise overtake→merge_back
                 # transition never fires because advance_pass_fsm is never called.
                 st = advance_pass_fsm(
                     session, ego, front_gap_m=front_gap_m, clear_of_lead=clear_of_lead, speed_mps=speed_mps
