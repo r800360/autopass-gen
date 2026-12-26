@@ -120,7 +120,7 @@ class PassingLaneState(NavigationState):
     """Passing lane verdicts. Written by Nodes 3 & 4, read by Node 5 (checker)."""
     front_approval: bool                      # Passing Lane Front approval
     back_approval: bool                       # Passing Lane Back approval
-    passing_side: str                         # "left" or "right" — which side was approved
+    passing_side: str                         # "left" or "right" - which side was approved
 
 
 class CheckerState(PassingLaneState):
@@ -145,7 +145,7 @@ class AggressionTrackingState(CurrentLaneState):
 
 class PassingExecutionState(AggressionTrackingState):
     """Passing decision + instructions. Written by Node 7 & Node 2 (Mode 2)."""
-    passing_signal: str                       # "pass" or "no_pass" — sent from passing subgraph back to Navigate
+    passing_signal: str                       # "pass" or "no_pass" - sent from passing subgraph back to Navigate
     # When passing:
     #   overtake_maneuver: [{"lane_change": "left"/"right", "acceleration": float, "accelerate_time": float}]
     #   merge_back_maneuver: [{"lane_change": "left"/"right"}]
@@ -160,7 +160,7 @@ class ControlState(PassingExecutionState):
 
 
 class AutoPassingState(ControlState):
-    """Complete graph state — composes all sub-states via inheritance.
+    """Complete graph state, composes all sub-states via inheritance.
     Use this as the single source of truth for StateGraph(AutoPassingState).
     """
     pass
@@ -188,7 +188,7 @@ def pull_map_from_server() -> dict:
         return response.json()
     except requests.exceptions.RequestException as e:
         print(f"[WARNING] Could not reach map server at {MAP_SERVER_URL}: {e}")
-        print("[WARNING] Using empty fallback map — start map_server.py first.")
+        print("[WARNING] Using empty fallback map, start map_server.py first.")
         return {
             "version": 0,
             "city": "unknown",
@@ -199,7 +199,7 @@ def pull_map_from_server() -> dict:
 
 
 # ============================================================
-# 3. PERCEPTION TOOLS (dummy — to be replaced by your group)
+# 3. PERCEPTION TOOLS (dummy - to be replaced by your group)
 # ============================================================
 
 def run_segmentation(rgb_image: np.ndarray) -> dict:
@@ -367,7 +367,7 @@ def capture_multi_frame_perception(
     Returns:
         dict with:
             "depth_result": the LAST frame's depth estimation output
-                            (used for distances — most recent snapshot)
+                            (used for distances, most recent snapshot)
             "seg_result": the LAST frame's segmentation output
             "front_car_speed": float, estimated speed in m/s
             "front_car_length": float, estimated length in meters
@@ -454,7 +454,7 @@ def capture_multi_frame_perception(
         if bbox_w > 0 and depth > 0:
             real_width = (bbox_w / CAMERA_FOCAL_PX) * depth
             estimated_length = real_width * CAR_LENGTH_TO_WIDTH_RATIO
-            # Clamp to reasonable range (2m motorcycle — 20m truck)
+            # Clamp to reasonable range (2m motorcycle - 20m truck)
             estimated_length = np.clip(estimated_length, 2.0, 20.0)
             valid_lengths.append(estimated_length)
 
@@ -490,7 +490,7 @@ def capture_multi_frame_perception(
 # 4. LLM SETUP
 # ============================================================
 
-# You can switch to any model — gpt-4o, claude, etc.
+# You can switch to any model - gpt-4o, claude, etc.
 # For now we use gpt-4o; replace with your preferred model
 llm = ChatOpenAI(model="gpt-4o", temperature=0)
 
@@ -519,7 +519,7 @@ def extract_travel_request(state: AutoPassingState) -> dict:
     Extract the following from the user's request:
     1. starting_point: Where they are starting from (use "unknown" if not specified)
     2. goal: Where they want to go
-    3. aggressive_level — three levels of driving urgency:
+    3. aggressive_level, three levels of driving urgency:
        - "0" if the user explicitly says no passing, stay in lane, safe mode, or similar
        - "low" if the request is relaxed, has generous time, or no time pressure
        - "high" if the request implies urgency (tight time constraints, words like "hurry", "rush", "ASAP")
@@ -558,17 +558,17 @@ def navigate(state: AutoPassingState) -> dict:
     """
     Navigate has THREE modes, forming a driving loop:
 
-    MODE 1 — Plan route (first visit, no navigation_plan yet):
+    MODE 1 - Plan route (first visit, no navigation_plan yet):
       Pulls the city map from the local server (long-term memory),
       feeds it + the travel request to the LLM, and gets back a
       navigation plan. Initializes trip tracking fields.
 
-    MODE 2 — Generate passing plan (after passing decision):
+    MODE 2 - Generate passing plan (after passing decision):
       Receives passing_signal from the passing subgraph.
       If "pass": LLM generates passing maneuver + replans route.
       If "no_pass": empty instructions, plan unchanged.
 
-    MODE 3 — Continue driving (loop-back from executor):
+    MODE 3 - Continue driving (loop-back from executor):
       Advances along the planned route waypoint by waypoint.
       Checks arrival. Runs interval-based depth estimation
       based on urgency level to detect new front cars.
@@ -620,7 +620,7 @@ ORIGINAL ROUTE (before pass):
 DESTINATION: {state.get("goal", "unknown")}
 
 Generate:
-1. overtake_maneuver: use the pre-computed values — lane_change="{passing_side}", acceleration={accel:.2f}, accelerate_time={req_time:.1f}
+1. overtake_maneuver: use the pre-computed values, lane_change="{passing_side}", acceleration={accel:.2f}, accelerate_time={req_time:.1f}
 2. merge_back_maneuver: lane_change="{merge_back_side}" to return to original lane
 3. route_after_pass: updated waypoints from the post-pass position to the destination
 4. reasoning: briefly explain the route adjustment
@@ -651,7 +651,7 @@ Generate:
             }
 
         else:
-            # No pass — empty instructions, plan unchanged
+            # No pass - empty instructions, plan unchanged
             return {
                 "passing_instructions": {
                     "overtake_maneuver": [],
@@ -861,7 +861,7 @@ Generate:
         depth_check_interval = 0.0  # never check
 
     # Run multi-frame perception to build initial sensor data
-    # 5 frames over 2 seconds — computes speed, car length, closing rate, hazards
+    # 5 frames over 2 seconds - computes speed, car length, closing rate, hazards
     perception = capture_multi_frame_perception(num_frames=5, interval_s=0.4)
     depth_result = perception["depth_result"]
 
@@ -987,7 +987,7 @@ def check_passing_lane_front(state: AutoPassingState) -> dict:
             "messages": [AIMessage(content=f"Passing Lane Front [depth]: APPROVED ({left_detail})")],
         }
 
-    # Left failed — try RIGHT
+    # Left failed - try RIGHT
     right_ok, right_detail = check_side("right")
     if right_ok:
         return {
@@ -1097,21 +1097,21 @@ def analyze_current_lane(state: AutoPassingState) -> dict:
     The final decision-maker. Runs multi-frame perception (segmentation + depth
     over 5 frames) then applies physics-based feasibility checks.
 
-    Step 1 — PERCEPTION: Multi-frame burst
+    Step 1 - PERCEPTION: Multi-frame burst
       - Segmentation: detect cars, obstacles, lane lines
       - Depth estimation: measure distances
       - Derived: front_car_speed, front_car_length, closing_rate
 
-    Step 2 — OBSTACLE CHECK: Hazards in the passing path?
+    Step 2 - OBSTACLE CHECK: Hazards in the passing path?
       - Traffic lights, pedestrians, cones, debris from segmentation
       - Any obstacle blocks the maneuver
 
-    Step 3 — ROAD AVAILABILITY CHECK:
+    Step 3 - ROAD AVAILABILITY CHECK:
       - pass_distance = front_car_distance + front_car_length
       - available_distance = next_hazard_distance - 20m safety buffer
       - Must have: pass_distance <= available_distance
 
-    Step 4 — KINEMATICS CHECK: Can we complete the pass in time?
+    Step 4 - KINEMATICS CHECK: Can we complete the pass in time?
       - target_velocity = min(1.5 × front_car_speed, speed_limit)
       - required_time = pass_distance / [0.5 × (ego_speed + target_velocity) - front_car_speed]
       - Must have: required_time <= 5.0 seconds
@@ -1154,8 +1154,8 @@ def analyze_current_lane(state: AutoPassingState) -> dict:
     num_cars_in_scene = len(seg_result["car_masks"])
 
     # ---- Step 2: Obstacle check ----
-    SAFETY_BUFFER = 20.0   # meters — buffer before hazard
-    MAX_PASS_TIME = 5.0    # seconds — max time allowed in passing lane
+    SAFETY_BUFFER = 20.0   # meters, buffer before hazard
+    MAX_PASS_TIME = 5.0    # seconds, max time allowed in passing lane
 
     reasons = []
     approved = True
@@ -1432,7 +1432,7 @@ def build_autopassing_graph(checkpointer=MemorySaver()):
     builder.add_edge("extract_request", "navigate")
 
     # Navigate is the SOLE controller of Carla Executor.
-    # The passing subgraph only reports back to Navigate — it never
+    # The passing subgraph only reports back to Navigate - it never
     # touches the executor directly.
     #
     # Navigate → conditional:
@@ -1491,7 +1491,7 @@ def build_autopassing_graph(checkpointer=MemorySaver()):
     # Farewell → END
     builder.add_edge("farewell", END)
 
-    # Compile — checkpointer is required for interrupt() to work
+    # Compile - checkpointer is required for interrupt() to work
     graph = builder.compile(checkpointer=checkpointer)
 
     return graph
