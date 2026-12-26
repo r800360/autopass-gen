@@ -1,4 +1,4 @@
-# AutoPass-Gen — project story for advisors / TAs
+# AutoPass-Gen - project story for advisors / TAs
 
 Use this when explaining the project in meetings, slides, or email. It ties **research questions** to **what you built** and **what is still simulated**.
 
@@ -14,8 +14,8 @@ Use this when explaining the project in meetings, slides, or email. It ties **re
 
 Ride-hailing AVs get a **goal + time pressure** (“airport in 20 minutes”). They must:
 
-1. **Make progress** — sitting behind a slow vehicle misses deadlines.
-2. **Stay safe** — a bad pass causes collisions; never passing causes unhappy users and late arrivals.
+1. **Make progress**. Sitting behind a slow vehicle misses deadlines.
+2. **Stay safe**. A bad pass causes collisions; never passing causes unhappy users and late arrivals.
 
 Passing is **sequential and visual**: you must read gaps in the **passing lane** (front and rear), road length ahead, oncoming traffic, and whether physics allows finishing the maneuver in time. That is not a single “if distance < X” rule.
 
@@ -31,14 +31,14 @@ Sub-questions you are exploring:
 |--------------|----------------------------|
 | Can perception support passing without privileged world coordinates? | Seg + depth → lane masks → front/rear/oncoming distances |
 | Where do LLMs help vs hurt? | LLM: rear closing time, target speed, traffic/replan; Code: front gap, checker, kinematics |
-| Can LangGraph express the paper’s passing pipeline? | `agents/autopassing.py` — navigate modes, passing subgraph, executor loop |
+| Can LangGraph express the paper’s passing pipeline? | `agents/autopassing.py` - navigate modes, passing subgraph, executor loop |
 | Can the stack improve over scenarios? | Visual closed-loop + mutation (`autopass_langgraph_demo.py`); curated pass/fail scenarios |
 
 ---
 
 ## Hypothesis (testable claim)
 
-**A hybrid stack** — LangGraph orchestration + vision-based distances + code safety gates + selective LLM judgment — **rejects unsafe passes and approves safe ones** more reliably than fixed thresholds or naive speed rules (e.g. “always 1.5× lead speed”), while still responding to urgency.
+**A hybrid stack** - LangGraph orchestration + vision-based distances + code safety gates + selective LLM judgment - **rejects unsafe passes and approves safe ones** more reliably than fixed thresholds or naive speed rules (e.g. “always 1.5× lead speed”), while still responding to urgency.
 
 **Evidence you can show today:** 16 pytest cases; scenario traces (`demo_01` safe pass vs `demo_02` oncoming reject); RGB/seg/depth panels; optional CARLA video.
 
@@ -50,7 +50,7 @@ Sub-questions you are exploring:
 |-------|------------|
 | CARLA spawn + cameras | Ego motion in watch demos is **scenario-driven** (logical `WorldState` → actor poses), not full vehicle control API |
 | `carla_executor` node | Still **logical** drive step; does not send throttle/steer yet |
-| Map server `:8100` | **Optional** fake city map for navigation LLM — not CARLA |
+| Map server `:8100` | **Optional** fake city map for navigation LLM, not CARLA |
 | Mock LLMs default | Reproducible demo; real OpenAI optional |
 
 Framing: *“We validated the **decision architecture** and **vision interface**; low-level CARLA control is the next integration step.”*
@@ -63,15 +63,15 @@ Your repo has **two complementary demos**. Name them separately when you talk:
 
 ### 1. Visual closed-loop (`autopass_langgraph_demo.py` / `demo_carla_watch.py --pipeline visual`)
 
-**Story:** End-to-end **your** research prototype — request → urgency → **perceive from pixels** → plan → safety → execute → evaluate → (optional) mutation.
+**Story:** End-to-end **your** research prototype, request → urgency → **perceive from pixels** → plan → safety → execute → evaluate → (optional) mutation.
 
-**Best artifact:** `demo_01_*_visual_loop.mp4` — clean kinematics, passing/wait/replan.
+**Best artifact:** `demo_01_*_visual_loop.mp4` - clean kinematics, passing/wait/replan.
 
 ### 2. Paper + redesign multi-agent (`agents/autopassing.py` / `demo_carla_watch.py --pipeline multi_agent`)
 
 **Story:** Friend’s **reference architecture** (navigate / passing subgraph / checker / current lane) plus **redesigned LLM agents** (rear time, target velocity, traffic tiers).
 
-**Best artifact:** message trace under `runs/demo/multi_agent/*_messages.txt` — shows *why* pass/no_pass.
+**Best artifact:** message trace under `runs/demo/multi_agent/*_messages.txt` - shows *why* pass/no_pass.
 
 ---
 
@@ -114,11 +114,11 @@ User request + deadline
 
 ## Demo script for a skeptical TA (3 minutes)
 
-1. **Problem:** “Urgent trip, slow lead — pass or wait?”
+1. **Problem:** “Urgent trip, slow lead, pass or wait?”
 2. **Show one panel:** RGB + seg + depth + extracted front gap (`runs/presentation/visual/frames/...`).
-3. **Show trace:** 4–6 lines from `demo_01_*_messages.txt` — front approved, back approved, pass signal.
+3. **Show trace:** 4–6 lines from `demo_01_*_messages.txt` - front approved, back approved, pass signal.
 4. **Show test:** `pytest -q` → 16 passed.
-5. **Optional CARLA:** `demo_carla_watch.py --pipeline visual` — “simulator validates the **interface**; control is staged.”
+5. **Optional CARLA:** `demo_carla_watch.py --pipeline visual` - “simulator validates the **interface**; control is staged.”
 
 ---
 
@@ -134,7 +134,7 @@ A: CARLA proves we can **feed real sensor data** and **visualize** decisions. Fu
 A: Scenario outcomes: collision, deadline miss, unnecessary pass, correct reject (e.g. oncoming). Closed-loop mutation tracks improvement over rounds on synthetic/visual worlds.
 
 **Q: What’s the long-term vision?**  
-A: Closed-loop **learning from pass outcomes** (your mutation loop) with **multi-agent passing** in sim then on-road — same graph, richer executor.
+A: Closed-loop **learning from pass outcomes** (your mutation loop) with **multi-agent passing** in sim then on-road, same graph, richer executor.
 
 ---
 

@@ -1,4 +1,4 @@
-# AutoPass-Gen — System Analysis (First Principles)
+# AutoPass-Gen - System Analysis (First Principles)
 
 This document reconstructs what the codebase is trying to do, whether it is agentic or deterministic, why it is failing its underlying goal today, and strategic recommendations to achieve a research claim that distinguishes it from mainstream autonomous driving work.
 
@@ -8,11 +8,11 @@ This document reconstructs what the codebase is trying to do, whether it is agen
 
 **Surface goal:** Decide when a ride-hailing AV may overtake a slow lead vehicle under trip deadline pressure.
 
-**Underlying goal (what would be unique):** Close the loop on **vision-grounded overtaking as an inspectable multi-agent decision process** — where every pass/wait/replan is justified by **measured pixel evidence** (segmentation + depth), re-sensed after each actuation step, with hard safety gates and selective LLM judgment only where geometry is insufficient.
+**Underlying goal (what would be unique):** Close the loop on **vision-grounded overtaking as an inspectable multi-agent decision process**, where every pass/wait/replan is justified by **measured pixel evidence** (segmentation + depth), re-sensed after each actuation step, with hard safety gates and selective LLM judgment only where geometry is insufficient.
 
 That is **not** “train an end-to-end policy in CARLA.” It is:
 
-> **Separate measurement (code + vision) from judgment (LLM), orchestrate both in a replanning graph, and prove the stack can pass safely under urgency using only what cameras see — then act in physics.**
+> **Separate measurement (code + vision) from judgment (LLM), orchestrate both in a replanning graph, and prove the stack can pass safely under urgency using only what cameras see, then act in physics.**
 
 The north-star metric (from `docs/VISION_AGENTIC_LOOP.md`):
 
@@ -44,17 +44,17 @@ A fixed rule (“pass if front gap > 30 m”) fails because urgency, rear closin
 ```
 Mission + deadline
        ↓
-Planner (LLM or rules) — picks NEXT vision tool OR maneuver proposal
+Planner (LLM or rules), picks NEXT vision tool OR maneuver proposal
        ↓
-Tool executor — capture_sensors, measure_*_gap, check_kinematics, assess_traffic
+Tool executor, capture_sensors, measure_*_gap, check_kinematics, assess_traffic
        ↓
-Critic — verifies tool output; blocks redundant/insufficient evidence
+Critic, verifies tool output; blocks redundant/insufficient evidence
        ↓
-Critic (maneuver) — pass_gates + check_pass_safety on world_belief only
+Critic (maneuver), pass_gates + check_pass_safety on world_belief only
        ↓
-Executor — CARLA VehicleControl (prod) or kinematic step (test)
+Executor - CARLA VehicleControl (prod) or kinematic step (test)
        ↓
-observe_post_step — depth/seg → world_belief
+observe_post_step, depth/seg → world_belief
        ↓
 (replan loop or evaluate)
 ```
@@ -75,7 +75,7 @@ observe_post_step — depth/seg → world_belief
 
 ## 3. Is the system agentic?
 
-**Yes, in architecture — but hybrid, not fully autonomous.**
+**Yes, in architecture, but hybrid, not fully autonomous.**
 
 | Component | Agentic? | Mechanism |
 |-----------|----------|-----------|
@@ -86,24 +86,24 @@ observe_post_step — depth/seg → world_belief
 | Perception | **No** | Seg + depth geometry |
 | `assess_traffic`, target speed | **Hybrid** | LLM + measured gaps |
 
-**Test mode (`AUTOPASS_TEST_MODE=1`):** Rule planner (`AUTOPASS_MOCK_LLM=1`) — graph structure preserved, agency simulated.
+**Test mode (`AUTOPASS_TEST_MODE=1`):** Rule planner (`AUTOPASS_MOCK_LLM=1`), graph structure preserved, agency simulated.
 
-**Hero demo (`autopass/hero_demo.py`):** Scripted pass FSM with *synthetic* trace entries — **not** the full agentic loop. Do not use as evidence of agency.
+**Hero demo (`autopass/hero_demo.py`):** Scripted pass FSM with *synthetic* trace entries - **not** the full agentic loop. Do not use as evidence of agency.
 
-**Verdict:** The system is **agentic at the planning/orchestration layer** with a **deterministic safety shell**. That is intentional and defensible for a research claim about *inspectable* overtaking — not about emergent end-to-end behavior.
+**Verdict:** The system is **agentic at the planning/orchestration layer** with a **deterministic safety shell**. That is intentional and defensible for a research claim about *inspectable* overtaking, not about emergent end-to-end behavior.
 
 ---
 
 ## 4. Is the system deterministic?
 
-**Mixed — by design.**
+**Mixed, by design.**
 
 | Mode | Deterministic? |
 |------|----------------|
 | Offline tests | Largely yes (kinematic world, mock LLM) |
 | Pass gates, critic, safety | Yes |
 | CARLA sync + fixed Δt=0.05 | Physics/sensors repeatable *if* spawn and tick order fixed |
-| Production LLM (T=0.4) | **No** — stochastic tool/maneuver choice |
+| Production LLM (T=0.4) | **No**, stochastic tool/maneuver choice |
 | NPC kinematic stepping | Yes (scripted speeds from ScenarioSpec) |
 | Corridor scan / spawn index | Can vary if map geometry or scan order changes |
 
@@ -121,7 +121,7 @@ The architecture is sound; **integration gaps** block the closed-loop claim:
 
 - **Spawn fragility:** Dual spawn systems (waypoint chain vs. world-axis offset), stale `(0,0,0)` actor locations before tick, `wp.next` jumping to parallel roads → wrong gaps, failed pass gates, or spawn collisions.
 - **Perception scale bug (fixed):** Pipeline used 1280 px focal length while CARLA cameras are 640×256 → wrong car length / speed estimates.
-- **Burst vs. layout:** Multi-frame capture moves NPCs then restores lead — axis spawn path needed to avoid gap collapse.
+- **Burst vs. layout:** Multi-frame capture moves NPCs then restores lead, axis spawn path needed to avoid gap collapse.
 
 ### 5.2 Control vs. decision still partially decoupled
 
@@ -150,35 +150,35 @@ Pass gates require `front_gap_ok`, `rear_gap_ok`, `oncoming_ok`, `kinematics_ok`
 
 ## 6. Strategic recommendations (priority order)
 
-### P0 — Make CARLA the standard path (spawn + sync + sensors)
+### P0 - Make CARLA the standard path (spawn + sync + sensors)
 
 1. **Single spawn authority:** `carla_scenario.py` only; corridor scan → axis layout for hero; `try_spawn_actor` with forward retries (CARLA API).
 2. **Sync discipline:** `synchronous_mode=True`, `fixed_delta_seconds=0.05`, physics substepping; one client ticks; disable sync on shutdown.
 3. **Sensor contract:** Persistent `listen()` callbacks; warmup via tick loop; RGB + depth + semantic at 640×256 FOV 90°; focal length from actual width.
 4. **Pre-flight gate:** `python -m perception.carla_sensor_smoke` and `carla_corridor_smoke --diagnose` before any demo/benchmark.
 
-### P1 — Close the agentic loop in CARLA (not scripted hero)
+### P1 - Close the agentic loop in CARLA (not scripted hero)
 
-1. Run **`demo_carla_watch.py --hero-pass`** / full `run_agentic_episode` with `AUTOPASS_CONTROL_MODE=vehicle` — every execute calls `execute_vehicle_step`, then `observe_post_step`.
+1. Run **`demo_carla_watch.py --hero-pass`** / full `run_agentic_episode` with `AUTOPASS_CONTROL_MODE=vehicle` - every execute calls `execute_vehicle_step`, then `observe_post_step`.
 2. Remove synthetic trace from hero path or label it clearly as **control-only** ablation.
 3. Metric dashboard: `failure_taxonomy` per scenario × urgency on every CARLA run.
 
-### P2 — Harden vision SSOT under sim noise
+### P2 - Harden vision SSOT under sim noise
 
 1. Actor association (`carla_actor_association.py`) + gap calibration (`carla_gap_calibrate.py`) as required steps before pass gates flip.
 2. Never enable `AUTOPASS_DECISION_ORACLE` in production demos (axis gap fallback defeats the claim).
 3. Add regression tests: wrong `spec.lead.distance_m` must not change pass decision (`test_perception_ssot.py` pattern).
 
-### P3 — Research differentiation (what to write / measure)
+### P3 - Research differentiation (what to write / measure)
 
-1. **Pareto frontier:** `python -m autopass.benchmark --policies no_pass,aggressive,autopass` — time vs. collision vs. missed safe pass.
+1. **Pareto frontier:** `python -m autopass.benchmark --policies no_pass,aggressive,autopass` - time vs. collision vs. missed safe pass.
 2. **Agency ablation:** LLM planner vs. rule planner vs. aggressive baseline on **same** vision belief.
-3. **Failure taxonomy paper figure:** Show *why* passes fail (perception vs. control vs. gates) — unique vs. end-to-end AD papers.
+3. **Failure taxonomy paper figure:** Show *why* passes fail (perception vs. control vs. gates), unique vs. end-to-end AD papers.
 
-### P4 — What NOT to add (preserves claim)
+### P4 - What NOT to add (preserves claim)
 
-- **No LiDAR/radar in the decision path** — would contradict vision-grounded SSOT unless explicitly labeled as ablation.
-- **No Traffic Manager random traffic** for hero scenarios — breaks reproducibility.
+- **No LiDAR/radar in the decision path**. Would contradict vision-grounded SSOT unless explicitly labeled as ablation.
+- **No Traffic Manager random traffic** for hero scenarios, breaks reproducibility.
 - **No privileged gap injection** in planner/critic paths.
 
 ---
@@ -197,7 +197,7 @@ Pass gates require `front_gap_ok`, `rear_gap_ok`, `oncoming_ok`, `kinematics_ok`
 | `world.tick()` in sync mode | `tick()`, warmup | Client-driven stepping |
 | Async release on shutdown | `_release_world_sync_settings()` | Clean teardown |
 
-**Sensors used:** RGB, depth, semantic segmentation (Cityscapes IDs). Overhead RGB for recording only. No LiDAR/radar in decision loop — intentional for vision claim.
+**Sensors used:** RGB, depth, semantic segmentation (Cityscapes IDs). Overhead RGB for recording only. No LiDAR/radar in decision loop, intentional for vision claim.
 
 **Legacy bridge:** `perception/carla_bridge.py` now delegates to `CarlaScenarioSession` instead of spawning a duplicate ego without sync.
 
@@ -225,8 +225,8 @@ python demo_carla_watch.py --hero-pass --scenario clear_safe_pass
 |----------|--------|
 | What problem? | Urgent, safe, vision-grounded overtaking with inspectable reasoning |
 | How? | LangGraph + vision tools + deterministic critic/gates + CARLA execute + belief refresh |
-| Agentic? | **Hybrid** — LLM orchestrates; safety and control are deterministic |
-| Deterministic? | **Partial** — gates/control yes; LLM and spawn variability no |
+| Agentic? | **Hybrid** - LLM orchestrates; safety and control are deterministic |
+| Deterministic? | **Partial**, gates/control yes; LLM and spawn variability no |
 | Why failing? | Spawn/perception/control integration, not the graph design |
 | Unique claim? | Auditable multi-agent pass pipeline on **pixels only**, under deadline pressure |
 | Next milestone? | Reliable CARLA hero pass via full graph loop, not scripted FSM |

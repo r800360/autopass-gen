@@ -1,4 +1,4 @@
-"""Run a shell command via the CARLA agent bridge (for Cursor agent shell).
+"""Run a shell command via the CARLA agent bridge.
 
 The bridge must be running in your integrated terminal:
     python scripts/carla_agent_bridge.py

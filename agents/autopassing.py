@@ -1,5 +1,5 @@
 """
-AutoPass multi-agent system — thin facade over the unified agentic graph.
+AutoPass multi-agent system, thin facade over the unified agentic graph.
 
 The paper's navigate / passing / checker concepts are now **tools the planner
 chooses**, not a fixed pipeline. This module keeps the import path stable for
@@ -12,7 +12,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from autopass.graph import build_agentic_graph, run_agentic_episode
 from autopass.dsl import PassingDSL, dsl_from_dict, dsl_to_dict, init_dsl_from_request
 
-# Legacy alias — same graph, agentic topology
+# Legacy alias - same graph, agentic topology
 AutoPassingState = dict
 
 

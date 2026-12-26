@@ -1,4 +1,4 @@
-"""Pass gate evaluation — stationary lead motivates pass when evidence complete."""
+"""Pass gate evaluation, stationary lead motivates pass when evidence complete."""
 from __future__ import annotations
 
 from dataclasses import replace

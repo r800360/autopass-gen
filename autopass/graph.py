@@ -1,5 +1,5 @@
 """
-Unified agentic LangGraph — planner / tools / critic / executor / replan.
+Unified agentic LangGraph, planner / tools / critic / executor / replan.
 
 Every pass/wait/replan is justified by vision evidence; no planner/critic bypass
 during pass execution.
@@ -438,7 +438,7 @@ def _pass_maneuver_complete(world_after: WorldState, feedback: Dict[str, Any]) -
     fsm_phase = feedback.get("pass_fsm_phase", "")
     if fsm_phase == "idle" and clear and feedback.get("pass_maneuver_started"):
         return True
-    # Mid-maneuver — not done yet.
+    # Mid-maneuver - not done yet.
     if feedback.get("pass_fsm_active"):
         return False
     if not feedback.get("pass_maneuver_started"):
@@ -462,7 +462,7 @@ def node_execute(state: AgenticState) -> Dict[str, Any]:
     pass_active = _pass_in_progress_active(state)
     if approved == "pass" and not pass_active:
         pass_active = True
-    # Do not override planner/critic wait with forced pass — executor handles safe abort/hold.
+    # Do not override planner/critic wait with forced pass - executor handles safe abort/hold.
     if pass_active and approved == "pass":
         action = "pass"
     elif pass_active and approved == "abort_pass":
@@ -743,7 +743,7 @@ def route_after_execute(state: AgenticState) -> str:
     n_exec = _execute_step_count(trace)
     if world.done or n_exec >= state.get("max_drive_steps", 90):
         return "evaluate"
-    # Don't cut the episode while a physical pass maneuver is active — let it complete.
+    # Don't cut the episode while a physical pass maneuver is active - let it complete.
     if _pass_fsm_active_in_session():
         return "planner"
     try:

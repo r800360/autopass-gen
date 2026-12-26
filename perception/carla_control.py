@@ -158,7 +158,7 @@ def acc_speed_target(
         if front_gap_m < safe_follow_m() + 6.0:
             target = min(target, lead_speed_mps + 0.5)
 
-    # Beside lead during overtake only — do not surge speed while still in travel lane.
+    # Beside lead during overtake only - do not surge speed while still in travel lane.
     if phase == "overtake" and pass_maneuver_started:
         along = (
             longitudinal_lead_gap_m
@@ -424,7 +424,7 @@ def _clamp_pass_maneuver_steer(
     pass_fsm_phase: str | None,
     scripted_phase: str | None,
 ) -> float:
-    """Single-lane pass guard — no multi-lane excursions toward barriers."""
+    """Single-lane pass guard, no multi-lane excursions toward barriers."""
     if session is None or ego is None or pass_fsm_phase not in (
         "prepare_pass",
         "lane_change",
@@ -465,11 +465,11 @@ def _clamp_pass_maneuver_steer(
             # Apply if stronger than current steer in the correct (inward) direction.
             if sign * correction < 0 and abs(correction) > abs(steer):
                 return correction
-    # Straddling between lanes — gentle single-lane change only.
+    # Straddling between lanes - gentle single-lane change only.
     if corridor_min > w * 0.32 and corridor_min < w * 0.68 and scripted_phase == "lane_change":
         cap = min(0.14, max_steer() * lane_change_steer_cap_mult() * 0.75)
         return max(-cap, min(cap, steer))
-    # On passing lane center — hold heading, no extra lateral crank.
+    # On passing lane center - hold heading, no extra lateral crank.
     if (
         scripted_phase in ("lane_change", "overtake")
         and float(d_pass) < w * 0.38
@@ -873,7 +873,7 @@ def build_vehicle_control(
             on_passing_geom = float(d_pass) < w * 0.48
             wide_overtake = (float(d_pass) > w * 0.42 or float(_dt) > w * 0.55) and not on_passing_geom
         # During lane change only: cap speed when settling onto passing lane center.
-        # Do NOT apply during overtake — ego must accelerate past lead.
+        # Do NOT apply during overtake - ego must accelerate past lead.
         if on_passing_geom and pass_fsm_phase in ("prepare_pass", "lane_change"):
             target = min(target, max(lead_speed_for_acc + 0.5, 4.0))
         if not clear_of_lead and not wide_overtake:
@@ -890,7 +890,7 @@ def build_vehicle_control(
                         target = min(target, max(lead_speed_for_acc + 2.0, 6.5))
                 except Exception:
                     pass
-            # Only cap for proximity during lane change — allow full speed during overtake
+            # Only cap for proximity during lane change - allow full speed during overtake
             if on_passing_geom and lead_along is not None and float(lead_along) < 14.0 and pass_fsm_phase != "overtake":
                 target = min(target, 6.0)
         # Strong overtake floor: ego must go meaningfully faster than lead to actually pass.
@@ -996,7 +996,7 @@ def build_vehicle_control(
                 try:
                     carla = session.carla
                     ego_loc = ego.get_location()
-                    # Get the nearest waypoint on the CARLA map — then walk to the target lane.
+                    # Get the nearest waypoint on the CARLA map - then walk to the target lane.
                     ego_wp = session.map.get_waypoint(ego_loc, project_to_road=True,
                                                       lane_type=carla.LaneType.Driving)
                     # Walk left/right to find the target lane.
@@ -1871,7 +1871,7 @@ def execute_vehicle_step(
             pass
         if hasattr(session, "_ensure_spawn_gaps"):
             session._ensure_spawn_gaps(spec)
-        # Lead/rear only — ego pose is established once in enable_ego_physics (below).
+        # Lead/rear only - ego pose is established once in enable_ego_physics (below).
         if hasattr(session, "_snap_convoy_to_travel_lane"):
             session._snap_convoy_to_travel_lane(spec, skip_ego=True)
         try:
@@ -2495,7 +2495,7 @@ def execute_vehicle_step(
         try:
             lane_err = session.ego_lane_center_distance_m(ego, phase="cruise")
             head_err = abs(float(getattr(session, "_last_control_debug", {}).get("heading_error_deg", 0.0)))
-            # Only hard-snap when truly off-corridor — mild departures recover via steer next step.
+            # Only hard-snap when truly off-corridor - mild departures recover via steer next step.
             if lane_err > 9.5 or head_err > 85.0:
                 session.snap_ego_to_travel_pose(max_lateral_m=6.0)
                 session._zero_vehicle_control(ego)

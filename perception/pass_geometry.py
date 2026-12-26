@@ -36,7 +36,7 @@ def pass_committed_latched(session) -> bool:
 
 
 def beside_or_ahead_of_lead(session, *, margin_m: float = 0.5) -> bool:
-    """Ego at least abreast on travel axis — time to merge back (not still closing from behind)."""
+    """Ego at least abreast on travel axis, time to merge back (not still closing from behind)."""
     return axis_abreast_of_lead(session, margin_m=margin_m) or axis_ahead_of_lead(
         session, margin_m=margin_m
     )
@@ -96,7 +96,7 @@ def wide_off_corridor(session, ego=None, *, width_frac: float = 1.15) -> bool:
 
 
 def lateral_corridor_offset_m(session, ego=None) -> float:
-    """Min distance to travel or passing lane center — robust while between lanes."""
+    """Min distance to travel or passing lane center, robust while between lanes."""
     if session is None or not getattr(session, "ready", False):
         return 999.0
     if ego is None and getattr(session, "actors", None):

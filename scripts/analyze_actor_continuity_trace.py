@@ -52,9 +52,9 @@ def analyze(trace: list) -> None:
         viol = c.get("continuity_violations") or []
         print(
             f"{idx:4d} {ctx:<22} {c.get('episode_step', '?'):>4} "
-            f"{str(c.get('lead_longitudinal_gap_m', '—')):>8} "
-            f"{str(dlw if dlw is not None else '—'):>8} "
-            f"{str(dls if dls is not None else '—'):>8} {viol}"
+            f"{str(c.get('lead_longitudinal_gap_m', '-')):>8} "
+            f"{str(dlw if dlw is not None else '-'):>8} "
+            f"{str(dls if dls is not None else '-'):>8} {viol}"
         )
     print(f"max_abs_delta_lead_world_m={max_lead_world:.3f} max_abs_delta_lead_s_m={max_lead_s:.3f}")
 

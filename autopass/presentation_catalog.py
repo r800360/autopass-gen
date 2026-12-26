@@ -90,7 +90,7 @@ def build_presentation_clips() -> List[PresentationClip]:
     # Pad to 100 with labeled variants (same physics, different narrative labels for deck)
     hooks = [
         "Planner tool order visible on HUD",
-        "Oracle OFF — pixel gaps only",
+        "Oracle OFF, pixel gaps only",
         "Pass FSM lane_change → merge_back",
         "Critic reject shown on frame",
         "Rear measure_rear_gap gate",

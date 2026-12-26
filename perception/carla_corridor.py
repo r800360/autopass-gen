@@ -28,7 +28,7 @@ MANEUVER_HORIZON_HERO_M = 90.0
 # Hand-curated spawn indices per map (tried before automatic scan when scan fails).
 # Add indices discovered via: python -m perception.carla_corridor_smoke --diagnose --top-k 10
 CURATED_CORRIDOR_CANDIDATES: Dict[str, List[int]] = {
-    # Town04 road 6: spawn 141 (lane 5) — 200m forward straight, validated passing corridor.
+    # Town04 road 6: spawn 141 (lane 5) - 200m forward straight, validated passing corridor.
     "Town04": [141, 140],
     # Town01 road 4 / road 10: long straight two-lane roads with passing lane.
     "Town01": [2, 4, 9, 12, 16, 19],
@@ -445,7 +445,7 @@ def near_miss_score(report: CorridorReport, issues: Sequence[str]) -> float:
     score -= report.junction_count_in_horizon * 25.0
     score -= report.traffic_light_count * 15.0
     score -= report.stop_control_count * 12.0
-    # Penalize curves harder — lane-change geometry is unstable on tight bends.
+    # Penalize curves harder - lane-change geometry is unstable on tight bends.
     yaw_pen = 1.2 if report.validation_mode in ("presentation", "hero") else 0.4
     score -= report.heading_change_deg * yaw_pen
     score -= len(issues) * 3.0
@@ -477,9 +477,9 @@ def validate_passing_corridor(
     Validate a CARLA spawn waypoint as a passing corridor.
 
     Modes:
-      strict — stable road/lane for full lookahead; full-map traffic scan.
-      presentation — maneuver-horizon junction/control checks; lane continuity may change.
-      hero — shortest horizon for final video; same relaxed geometry as presentation.
+      strict, stable road/lane for full lookahead; full-map traffic scan.
+      presentation, maneuver-horizon junction/control checks; lane continuity may change.
+      hero, shortest horizon for final video; same relaxed geometry as presentation.
     """
     params = _MODE_PARAMS.get(validation_mode, _MODE_PARAMS["strict"])
     if validation_mode != "strict":

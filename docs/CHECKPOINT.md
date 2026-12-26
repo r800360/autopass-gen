@@ -1,4 +1,4 @@
-# AutoPass-Gen — internal checkpoint (final production pass)
+# AutoPass-Gen - internal checkpoint (final production pass)
 
 _Snapshot of the live agentic CARLA system as of this pass. Companion to
 `docs/CLEAN_OVERTAKE_CAMPAIGN.md` and `docs/HANDOFF_FINAL.md`._

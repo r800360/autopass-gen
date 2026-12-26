@@ -1,4 +1,4 @@
-"""Safety physics — vision gaps and measured speeds only."""
+"""Safety physics, vision gaps and measured speeds only."""
 from __future__ import annotations
 
 import math

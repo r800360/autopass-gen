@@ -1,4 +1,4 @@
-"""World-space axis spawn geometry — must not confuse lane IDs with global coordinates."""
+"""World-space axis spawn geometry, must not confuse lane IDs with global coordinates."""
 from __future__ import annotations
 
 import math

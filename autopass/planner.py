@@ -1,5 +1,5 @@
 """
-Planner agent — chooses the next vision tool or final maneuver from measured state.
+Planner agent, chooses the next vision tool or final maneuver from measured state.
 
 No default tool queue: each tool is justified from ``perception_summary`` +
 ``world_belief`` via ``needed_tools``; the critic may reject redundant runs.
@@ -43,8 +43,8 @@ def _pass_preconditions(
         return True, "", gates
     blockers = gates["pass_blockers"]
     if blockers:
-        return False, "; ".join(blockers).capitalize() + " — wait and monitor.", gates
-    return False, "Pass gates not satisfied — wait and monitor.", gates
+        return False, "; ".join(blockers).capitalize() + " - wait and monitor.", gates
+    return False, "Pass gates not satisfied, wait and monitor.", gates
 
 
 def _clamp_pass_decision(
@@ -76,7 +76,7 @@ def _clamp_maneuver_during_pass(
             action="decide_maneuver",
             maneuver="pass",
             reasoning=(
-                "Pass in progress — closing front gap is expected beside the lead; "
+                "Pass in progress, closing front gap is expected beside the lead; "
                 "finish the lane change and merge-back (do not abort for sub-18m vision alone)."
             ),
         )
@@ -84,7 +84,7 @@ def _clamp_maneuver_during_pass(
         action="decide_maneuver",
         maneuver="pass",
         reasoning=(
-            "Pass in progress — continue actuation until merge-back completes "
+            "Pass in progress, continue actuation until merge-back completes "
             "(closing front gap is expected; do not wait mid-maneuver)."
         ),
     )
@@ -173,7 +173,7 @@ def _decide_maneuver_from_evidence(
         return PlannerDecision(
             action="decide_maneuver",
             maneuver="wait",
-            reasoning="Pass completed — cruise in travel lane.",
+            reasoning="Pass completed, cruise in travel lane.",
         )
 
     if pass_in_progress:
@@ -188,7 +188,7 @@ def _decide_maneuver_from_evidence(
         gates = evaluate_pass_gates(dsl, spec, world, summary=summary)
         if gates["oncoming_required"] and oncoming and not oncoming.get("safe", True):
             return PlannerDecision(action="decide_maneuver", maneuver="abort_pass", reasoning="Oncoming risk during pass.")
-        return PlannerDecision(action="decide_maneuver", maneuver="pass", reasoning="Pass in progress — continue actuation.")
+        return PlannerDecision(action="decide_maneuver", maneuver="pass", reasoning="Pass in progress, continue actuation.")
 
     gates = evaluate_pass_gates(dsl, spec, world, summary=summary)
     if not gates["can_pass"]:
@@ -199,14 +199,14 @@ def _decide_maneuver_from_evidence(
         return PlannerDecision(
             action="decide_maneuver",
             maneuver="wait",
-            reasoning="; ".join(blockers).capitalize() + " — wait and monitor.",
+            reasoning="; ".join(blockers).capitalize() + " - wait and monitor.",
         )
 
     traffic = summary.get("assess_traffic", {})
     kin = summary.get("check_kinematics", {})
     if kin and not kin.get("feasible", True):
         if traffic.get("is_real_traffic"):
-            return PlannerDecision(action="decide_maneuver", maneuver="replan", reasoning="Dense traffic — replan route.")
+            return PlannerDecision(action="decide_maneuver", maneuver="replan", reasoning="Dense traffic, replan route.")
         return PlannerDecision(action="decide_maneuver", maneuver="wait", reasoning="Pass not kinematically feasible.")
 
     motivations = "; ".join(gates["pass_motivation"][:3])
@@ -220,7 +220,7 @@ def _decide_maneuver_from_evidence(
     return PlannerDecision(
         action="decide_maneuver",
         maneuver="wait",
-        reasoning="All gates pass but urgency is low — safe to wait.",
+        reasoning="All gates pass but urgency is low, safe to wait.",
     )
 
 
@@ -316,7 +316,7 @@ def _llm_plan(
         "Stationary lead alone is NOT unsafe.\n"
     )
     rear_note = (
-        "Use measure_rear_gap.safe for rear safety — ignore raw burst rear_closing_mps if "
+        "Use measure_rear_gap.safe for rear safety, ignore raw burst rear_closing_mps if "
         "rear_closing_valid is false or magnitude is extreme.\n"
     )
     prompt = (
@@ -334,7 +334,7 @@ def _llm_plan(
         f"PASS GATES (mandatory): propose pass only when pass_preconditions are all true in Pass gates. "
         f"front_gap_m must be >= {MIN_PASS_FRONT_GAP_M:.0f} m. "
         f"Never describe a gap below {MIN_PASS_FRONT_GAP_M:.0f} m as sufficient for a safe pass.\n"
-        f"If no needed tools, you must NOT choose decide_maneuver — only run_tool from Needed tools.\n"
+        f"If no needed tools, you must NOT choose decide_maneuver, only run_tool from Needed tools.\n"
         f"Valid tools: {TOOL_NAMES}"
     )
     decision = structured_invoke(

@@ -1,4 +1,4 @@
-# AutoPass-Gen — final handoff
+# AutoPass-Gen - final handoff
 
 Final state of the live, vision-grounded agentic overtaking system, its production benchmark, and
 the paper. Pairs with `docs/CHECKPOINT.md` (architecture detail) and
@@ -33,7 +33,7 @@ aggressive are deterministic policies (no LLM). Aggregated in
 ### Campaign (qualitative video evidence, `runs/campaign_agentic_v2/`)
 23/23 scenarios correct, 0 collisions, 0 off-road, lane dev <= 0.6 m, 1142 live LLM tool-calls.
 Strongest qualitative clips for talks/figures: **s17** (yield to fast rear traffic, then pass) and
-**s19** (wait for oncoming, then pass) — behaviors a fixed trajectory cannot produce. Combined
+**s19** (wait for oncoming, then pass), behaviors a fixed trajectory cannot produce. Combined
 demo: `presentation_assets/demo_hero.mp4`; reel: `runs/campaign_agentic_v2/presentation_reel.mp4`.
 
 ## 2. Files

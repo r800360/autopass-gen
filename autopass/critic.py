@@ -1,5 +1,5 @@
 """
-Critic agent — external verification against vision evidence only.
+Critic agent, external verification against vision evidence only.
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def critique_tool_result(
         if tool_name == "measure_rear_gap" and "without slow lead" in redundant:
             note = VerificationNote(
                 verdict="insufficient",
-                message=f"{redundant} — run measure_front_gap first.",
+                message=f"{redundant} - run measure_front_gap first.",
                 tool=tool_name,
             )
             return dsl.append_verification(note), "insufficient"
@@ -70,7 +70,7 @@ def critique_tool_result(
         ):
             note = VerificationNote(
                 verdict="ok",
-                message=f"Pass actuation active — keeping prior {tool_name} evidence ({redundant}).",
+                message=f"Pass actuation active, keeping prior {tool_name} evidence ({redundant}).",
                 tool=tool_name,
             )
             return dsl.append_verification(note), "ok"
@@ -88,7 +88,7 @@ def critique_tool_result(
 
     if tool_name == "capture_sensors" and not payload.get("car_distances"):
         dsl = dsl.invalidate_tool(tool_name, "no vehicles in burst")
-        note = VerificationNote(verdict="insufficient", message="No vehicles in burst — retry after motion.", tool=tool_name)
+        note = VerificationNote(verdict="insufficient", message="No vehicles in burst, retry after motion.", tool=tool_name)
         return dsl.append_verification(note), "insufficient"
 
     if tool_name == "capture_sensors" and payload.get("front_speed_mps") is None:
@@ -147,7 +147,7 @@ def critique_tool_result(
     if tool_name == "check_kinematics" and not payload.get("feasible") and payload.get("required_time_s", 0) > 8:
         note = VerificationNote(
             verdict="replan",
-            message="Pass duration excessive — consider alternate route.",
+            message="Pass duration excessive, consider alternate route.",
             tool=tool_name,
             revision_triggered=False,
         )
@@ -167,7 +167,7 @@ def critique_maneuver_proposal(
         maneuver = "wait"
 
     if maneuver == "abort_pass":
-        plan = ManeuverPlan(kind="wait", reasoning="Critic: abort pass — unsafe mid-maneuver.")
+        plan = ManeuverPlan(kind="wait", reasoning="Critic: abort pass, unsafe mid-maneuver.")
         note = VerificationNote(verdict="ok", message="Pass aborted.", revision_triggered=True)
         return dsl.set_maneuver(plan).append_verification(note), "ok", plan
 
@@ -253,7 +253,7 @@ def critique_post_execution(
     ):
         note = VerificationNote(
             verdict="replan",
-            message="Merge-back attempted before lead clearance — replan.",
+            message="Merge-back attempted before lead clearance, replan.",
             revision_triggered=True,
         )
         return dsl.append_verification(note), "replan"
@@ -277,7 +277,7 @@ def critique_post_execution(
                 gap = execution_feedback.get("min_front_gap_m", 0)
                 note = VerificationNote(
                     verdict="replan",
-                    message=f"Near-miss: min front gap {gap:.1f}m — replan.",
+                    message=f"Near-miss: min front gap {gap:.1f}m, replan.",
                     revision_triggered=True,
                 )
                 return dsl.append_verification(note), "replan"
@@ -293,7 +293,7 @@ def critique_post_execution(
     if world_after.collision:
         note = VerificationNote(
             verdict="replan",
-            message="Collision detected post-execution — replan.",
+            message="Collision detected post-execution, replan.",
             revision_triggered=True,
         )
         return dsl.append_verification(note), "replan"

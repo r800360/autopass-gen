@@ -1,7 +1,7 @@
 """
 CARLA low-level control tuning (env overrides).
 
-These are the "knobs" for physics behavior — not RL weights. The agentic loop
+These are the "knobs" for physics behavior, not RL weights. The agentic loop
 (planner / critic / DSL revision) reacts to execution feedback; these params
 shape how safely the executor drives between planner decisions.
 
@@ -40,7 +40,7 @@ def safe_follow_m() -> float:
 
 
 def critical_gap_m() -> float:
-    """Hard brake threshold — avoid rear-ending lead."""
+    """Hard brake threshold, avoid rear-ending lead."""
     return _f("CRITICAL_GAP_M", 5.5)
 
 

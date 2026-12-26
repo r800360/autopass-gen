@@ -1,4 +1,4 @@
-"""HUD belief / gate panel for CARLA demo video — makes vision-only decisions inspectable on frame."""
+"""HUD belief / gate panel for CARLA demo video, makes vision-only decisions inspectable on frame."""
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional

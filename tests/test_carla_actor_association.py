@@ -181,7 +181,7 @@ def test_vision_only_picks_closest_front_not_farthest_blob(monkeypatch):
 
 
 def test_axis_fallback_when_ego_on_passing_lane(monkeypatch):
-    """Ego on lane 4, lead on travel lane 5 — axis gap must still resolve."""
+    """Ego on lane 4, lead on travel lane 5, axis gap must still resolve."""
     monkeypatch.setenv("AUTOPASS_DECISION_ORACLE", "0")
     session = _session_with_lead(lead_gap_m=12.5, rear_gap_m=18.0)
     session._travel_wp = MagicMock(lane_id=5)

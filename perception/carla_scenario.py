@@ -396,7 +396,7 @@ class CarlaScenarioSession:
         self._ego_physics = enabled
         if enabled:
             ego.set_autopilot(False)
-            # Only snap ego once when physics is first enabled — repeating every graph
+            # Only snap ego once when physics is first enabled - repeating every graph
             # execute teleports the vehicle back to spawn lane pose (visible "respawn").
             if not was_on:
                 self._ensure_spawn_gaps()
@@ -681,7 +681,7 @@ class CarlaScenarioSession:
                     return ego_wp
             except Exception:
                 pass
-        # Always derive from travel-lane longitude — never index passing lane by
+        # Always derive from travel-lane longitude - never index passing lane by
         # travel-axis arc length (spawn 191: s_ego on pw walks wrong point on curves).
         travel = self._travel_lane_anchor_at_ego(ego) or self._travel_wp
         if travel is not None:
@@ -938,7 +938,7 @@ class CarlaScenarioSession:
         return blend_locations(t_loc, p_loc, alpha)
 
     def get_lane_change_path_center_at_ego(self, ego):
-        """Blend lane centers at ego longitude (for metrics — not the steer lookahead)."""
+        """Blend lane centers at ego longitude (for metrics, not the steer lookahead)."""
         travel = self._travel_lane_anchor_at_ego(ego) or self._travel_wp
         if travel is None or self._passing_wp is None or ego is None:
             return None
@@ -1805,7 +1805,7 @@ class CarlaScenarioSession:
 
     def _step_lead_npc(self, spec: ScenarioSpec, dt: float, *, speed_mps: float | None = None) -> None:
         # Only stop lead if ego is directly behind (not beside on passing lane).
-        # Longitudinal gap <5m while ego is on passing lane means they're abreast — lead should keep moving.
+        # Longitudinal gap <5m while ego is on passing lane means they're abreast - lead should keep moving.
         long_gap = self.lead_longitudinal_gap_m()
         if long_gap is not None and float(long_gap) < 5.0:
             ego = self.actors.get("ego")
@@ -1825,7 +1825,7 @@ class CarlaScenarioSession:
         self._step_npc_on_travel_lane("lead", spd, dt)
 
     def _step_rear_npc(self, spec: ScenarioSpec, dt: float) -> None:
-        """Rear follows ego — never rams a slow/stopped ego (common on first physics step)."""
+        """Rear follows ego, never rams a slow/stopped ego (common on first physics step)."""
         if getattr(self, "_rear_on_passing_lane", False) and self._uses_axis_spawn(spec):
             follow_gap = max(float(self._spawn_rear_m), rear_follow_min_m())
             self._hold_rear_on_passing_lane(follow_gap)
@@ -1855,7 +1855,7 @@ class CarlaScenarioSession:
             self._step_npc_on_travel_lane("rear", desired, dt)
 
     def _step_npc_on_travel_lane(self, name: str, speed_mps: float, dt: float) -> None:
-        """Advance NPC along spawn travel lane/road — step from current pose, not ego+scalar s."""
+        """Advance NPC along spawn travel lane/road, step from current pose, not ego+scalar s."""
         actor = self.actors.get(name)
         tw = self._travel_wp
         if actor is None or self.map is None or tw is None:
@@ -2032,7 +2032,7 @@ class CarlaScenarioSession:
             issues = _collect_issues()
         if issues and not is_test_mode():
             raise AutopassConfigurationError(
-                "CARLA convoy spawn incoherent — ego/lead must share travel lane:\n  - "
+                "CARLA convoy spawn incoherent, ego/lead must share travel lane:\n  - "
                 + "\n  - ".join(issues)
             )
 
@@ -2048,7 +2048,7 @@ class CarlaScenarioSession:
             return
         profile = self._spawn_profile(spec)
         lead_speed = float(profile.get("lead_speed_mps", spec.lead.speed_mps))
-        # Ego stays put; axis-spawn scenarios restore lead after burst — do not waypoint-step lead
+        # Ego stays put; axis-spawn scenarios restore lead after burst - do not waypoint-step lead
         # (wp.next can jump backward toward ego and defeat restore).
         if not self._uses_axis_spawn(spec):
             self._step_npc_on_travel_lane("lead", lead_speed, dt)
@@ -2071,7 +2071,7 @@ class CarlaScenarioSession:
                 "lead_gap_m": 32.0,
                 "rear_passing_lane": True,
                 "rear_spawn_m": 18.0,
-                # Stationary lead in CARLA — vision burst + axis gap must stay at spawn_lead_m.
+                # Stationary lead in CARLA - vision burst + axis gap must stay at spawn_lead_m.
                 "lead_speed_mps": 0.0,
             }
         # All campaign demos: axis spawn for clean CARLA vehicle placement.
@@ -2145,7 +2145,7 @@ class CarlaScenarioSession:
         return normalize3((x, y, z))
 
     def _cache_axis_basis_from_ego_transform(self, ego_tf) -> None:
-        """Cache spawn-time ego pose — get_location() is often (0,0,0) until the next tick."""
+        """Cache spawn-time ego pose, get_location() is often (0,0,0) until the next tick."""
         from perception.carla_axis_spawn import normalize3
 
         loc = ego_tf.location
@@ -2338,7 +2338,7 @@ class CarlaScenarioSession:
         lane: str = "travel",
         ego_tf=None,
     ):
-        """Axis-accurate gap pose (used for try_spawn — avoids lane-walk collision overlaps)."""
+        """Axis-accurate gap pose (used for try_spawn, avoids lane-walk collision overlaps)."""
         from perception.carla_axis_spawn import world_location_from_ego_offset
 
         carla = self.carla
@@ -2466,7 +2466,7 @@ class CarlaScenarioSession:
         lane: str = "travel",
         ego_tf=None,
     ):
-        """Axis-accurate placement (32m gap). Travel lane stays on axis offset — lane-walk shifts laterally."""
+        """Axis-accurate placement (32m gap). Travel lane stays on axis offset, lane-walk shifts laterally."""
         return self._axis_offset_transform(float(ahead_m), lane=lane, ego_tf=ego_tf)
 
     def _transform_from_ego_longitudinal(
@@ -2644,7 +2644,7 @@ class CarlaScenarioSession:
             self.actors["ego"].set_transform(self._role_transform(lane, 0.0))
 
     def infer_ego_lane_index(self) -> int:
-        """Corridor geometry first — map projection can snap to parallel roads on Town04."""
+        """Corridor geometry first, map projection can snap to parallel roads on Town04."""
         ego = self.actors.get("ego")
         if ego is None:
             return 0
@@ -2903,7 +2903,7 @@ class CarlaScenarioSession:
         physical_key: str,
         same_physical: bool = False,
     ) -> bool:
-        """Same map — destroy actors and spawn a fresh episode (new policy/urgency row)."""
+        """Same map, destroy actors and spawn a fresh episode (new policy/urgency row)."""
         if not self.ready or self.world is None or self.map is None:
             self.last_error = "session not ready for respawn"
             return False
@@ -3062,7 +3062,7 @@ class CarlaScenarioSession:
             if issues:
                 print(f"[CARLA] Layout warnings after spawn: {', '.join(issues)}")
             print(
-                "[CARLA] Scenario live — ego/lead/rear on travel lane; "
+                "[CARLA] Scenario live, ego/lead/rear on travel lane; "
                 "oncoming on opposing lane (no same-lane head-on spawn)."
             )
             return True
@@ -3098,7 +3098,7 @@ class CarlaScenarioSession:
             right = pw.get_right_lane()
             if right is None or right.lane_type != self.carla.LaneType.Driving:
                 return True
-            # Also block if the next-outer lane has no further driving lane beyond it —
+            # Also block if the next-outer lane has no further driving lane beyond it,
             # Town04 lane 6 has a hard barrier at its outer edge which causes physics bounces.
             right2 = right.get_right_lane()
             if right2 is None or right2.lane_type != self.carla.LaneType.Driving:
@@ -3108,7 +3108,7 @@ class CarlaScenarioSession:
             return False
 
     def _find_passing_lane_wp(self, wp):
-        """Adjacent passing lane — prefer side away from median/barrier, not into the divider."""
+        """Adjacent passing lane, prefer side away from median/barrier, not into the divider."""
         carla = self.carla
         if wp is None:
             return None
@@ -3169,7 +3169,7 @@ class CarlaScenarioSession:
         if pass_horizon < min_pass_horizon:
             print(
                 f"[CARLA] Pass validation: passing lane too short ({pass_horizon:.0f}m "
-                f"< {min_pass_horizon:.0f}m) — need another spawn",
+                f"< {min_pass_horizon:.0f}m), need another spawn",
                 flush=True,
             )
             return False
@@ -3212,7 +3212,7 @@ class CarlaScenarioSession:
     def _rebalance_travel_for_safe_passing(self, wp):
         """
         Move the travel lane one step inward when the spawn is on (or adjacent to) the
-        outermost driveable lane, so the pass goes outward — away from the median.
+        outermost driveable lane, so the pass goes outward, away from the median.
 
         Town04 example: spawn lane5 → lane6(Driving) → lane7(Shoulder).
         We shift travel to lane4 so the pass direction is lane4→lane5 (outward/right),
@@ -3395,9 +3395,9 @@ class CarlaScenarioSession:
                 if best_report.ok or best_report.presentation_ok:
                     print(f"[CARLA] Curated corridor: {best_report.summary_line()}")
                 if self._opposing_wp is None:
-                    print("[CARLA] WARNING: no opposing-direction lane near spawn — oncoming omitted.")
+                    print("[CARLA] WARNING: no opposing-direction lane near spawn, oncoming omitted.")
                 if self._passing_wp is None:
-                    print("[CARLA] WARNING: no passing lane at spawn — pass maneuvers will fail.")
+                    print("[CARLA] WARNING: no passing lane at spawn, pass maneuvers will fail.")
                 return self._travel_wp
 
         auto_indices = list(range(min(max_scan, len(spawns))))
@@ -3495,9 +3495,9 @@ class CarlaScenarioSession:
 
             raise RuntimeError(NOT_CURATED_CORRIDOR_MSG)
         if self._opposing_wp is None:
-            print("[CARLA] WARNING: no opposing-direction lane near spawn — oncoming omitted.")
+            print("[CARLA] WARNING: no opposing-direction lane near spawn, oncoming omitted.")
         if self._passing_wp is None:
-            print("[CARLA] WARNING: no passing lane at spawn — pass maneuvers will fail.")
+            print("[CARLA] WARNING: no passing lane at spawn, pass maneuvers will fail.")
         return self._travel_wp
 
     def scan_passing_corridors(self, *, max_candidates: int = 300, validation_mode: str | None = None) -> list:
@@ -3918,7 +3918,7 @@ class CarlaScenarioSession:
                 for d in (3.0, 6.0, 9.0, 12.0, 15.0)
             ]
             lead_alts = [t for t in lead_alts if t is not None]
-            # Lead first — avoids CARLA collision with ego already in the lane slot.
+            # Lead first - avoids CARLA collision with ego already in the lane slot.
             self.actors["lead"] = self._spawn_one(
                 lead_bp,
                 lead_tf,
@@ -4435,7 +4435,7 @@ def run_sensor_smoke(*, minimal: bool = False, verbose: bool = True) -> int:
     if minimal:
         ok = bootstrap_minimal_ego_sensors("Town04")
     else:
-        # Perception / pass demo layout (axis spawn, 32m lead) — not demo_01 waypoint cap.
+        # Perception / pass demo layout (axis spawn, 32m lead) - not demo_01 waypoint cap.
         spec = curated_demo_scenarios()[6]
         world = initialize_world(spec)
         ok = bootstrap_carla_scenario(spec, world, map_name="Town04")

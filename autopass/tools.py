@@ -1,5 +1,5 @@
 """
-High-level vision tools — invoked only when the planner agent selects them.
+High-level vision tools, invoked only when the planner agent selects them.
 """
 from __future__ import annotations
 

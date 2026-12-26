@@ -6,7 +6,7 @@ It gives the system genuine agency over *process*, not just wording:
 
   * Planner (LLM): each deliberation cycle it CHOOSES which tool to call next
     (sense_front / sense_rear / sense_passing_lane / check_corridor / propose_pass /
-    hold). The number and order of tool calls VARY per scene — they are not a fixed
+    hold). The number and order of tool calls VARY per scene, they are not a fixed
     pipeline.
   * ScenarioDSL: a mutable shared belief/plan/memory state. It is updated iteratively
     as tools run, the critic verifies, and the agent replans. It is NOT just an input.
@@ -124,7 +124,7 @@ def _mock_next_tool(dsl: ScenarioDSL, urgency: str, called: List[str]) -> Tuple[
     """Deterministic planner policy (used when AUTOPASS_MOCK_LLM=1).
 
     Still produces VARIABLE tool sequences: it refreshes whatever evidence is
-    missing/stale first, verifies geometry once, then proposes — and after a
+    missing/stale first, verifies geometry once, then proposes, and after a
     rejection it re-senses the offending channel.
     """
     fresh = lambda sensed, age: sensed and age <= MAX_EVIDENCE_AGE_S
@@ -143,7 +143,7 @@ def _mock_next_tool(dsl: ScenarioDSL, urgency: str, called: List[str]) -> Tuple[
     if dsl.corridor_ok is not True and "check_corridor" not in called:
         return "check_corridor", "verify the passing lane geometry on the lane graph"
     if "propose_pass" not in called:
-        return "propose_pass", "evidence gathered — submit to the safety critic"
+        return "propose_pass", "evidence gathered, submit to the safety critic"
     return "hold", "could not justify a safe pass this cycle"
 
 
@@ -170,7 +170,7 @@ def _llm_next_tool(dsl: ScenarioDSL, urgency: str, called: List[str],
             f"You are the PLANNER of a closed-loop autonomous overtaking agent under "
             f"trip-deadline pressure (urgency={urgency}). You decide, step by step, which "
             f"tool to call next to gather and verify the evidence needed to safely overtake a "
-            f"slow lead — or to hold. A separate deterministic safety critic must approve any "
+            f"slow lead, or to hold. A separate deterministic safety critic must approve any "
             f"pass; it REJECTS if the gating evidence (front gap, passing/oncoming lane, rear "
             f"gap) was not freshly consulted this cycle or the corridor geometry is unverified.\n\n"
             f"TOOLS:\n{menu}\n\n"
@@ -180,7 +180,7 @@ def _llm_next_tool(dsl: ScenarioDSL, urgency: str, called: List[str],
             f"Road type: {'two-lane (overtake uses the ONCOMING lane)' if dsl.two_lane else 'same-direction passing lane'}\n"
             f"Most recent critic rejection: {last_reject or 'none'}\n\n"
             f"Policy: GREEDY UNDER URGENCY. Gather only the gating evidence that is missing or "
-            f"stale — do NOT re-sense a channel that is already fresh. As soon as front, "
+            f"stale, do NOT re-sense a channel that is already fresh. As soon as front, "
             f"{'oncoming' if dsl.two_lane else 'passing-lane'} and rear are all fresh and the "
             f"corridor is checked, you MUST call propose_pass (let the critic rule) rather than "
             f"sensing again. Only choose hold if a hazard makes a pass clearly unsafe right now. "
@@ -206,7 +206,7 @@ def _llm_next_tool(dsl: ScenarioDSL, urgency: str, called: List[str],
 # Critic: deterministic verification of a proposed pass.
 # --------------------------------------------------------------------------
 def critic_verify(dsl: ScenarioDSL, run) -> Tuple[bool, str]:
-    """Verify a proposed pass. Returns (approved, reason). Deterministic — the
+    """Verify a proposed pass. Returns (approved, reason). Deterministic, the
     planner LLM cannot bypass this."""
     fresh = lambda sensed, age: sensed and age <= MAX_EVIDENCE_AGE_S
     if not fresh(dsl.front_sensed, dsl.front_age_s):

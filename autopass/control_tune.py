@@ -3,7 +3,7 @@ Autonomous CARLA low-level control tuning from pass-maneuver quality metrics.
 
 The agentic stack (planner / critic / DSL) decides *when* to pass; this module
 learns *how wide / how fast* to steer by hill-climbing on objective scores from
-``pass_quality.score_pass_steps`` and ``PassManeuverResult`` — no manual env vars.
+``pass_quality.score_pass_steps`` and ``PassManeuverResult`` - no manual env vars.
 """
 from __future__ import annotations
 

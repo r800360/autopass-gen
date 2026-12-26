@@ -1,5 +1,5 @@
 """
-Pre-control CARLA sanity checks — fail fast before VehicleControl is applied.
+Pre-control CARLA sanity checks, fail fast before VehicleControl is applied.
 
 Validates spawn layout, travel-lane alignment, and follow_lead steering frame.
 Does not change safety thresholds or axis-spawn geometry.

@@ -1,4 +1,4 @@
-"""Mid-pass perception gates — stationary lead speed must not block actuation."""
+"""Mid-pass perception gates, stationary lead speed must not block actuation."""
 from __future__ import annotations
 
 from dataclasses import replace

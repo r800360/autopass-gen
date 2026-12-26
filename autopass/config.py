@@ -10,7 +10,7 @@ import sys
 
 
 class AutopassConfigurationError(Exception):
-    """Missing API key, CARLA server, or incompatible install — fix and retry."""
+    """Missing API key, CARLA server, or incompatible install, fix and retry."""
 
 
 def is_test_mode() -> bool:
@@ -147,7 +147,7 @@ def decision_oracle_enabled() -> bool:
 
 
 def corridor_validation_mode() -> str:
-    """strict | presentation | hero — default presentation for automatic scan."""
+    """strict | presentation | hero, default presentation for automatic scan."""
     mode = os.environ.get("AUTOPASS_CARLA_CORRIDOR_MODE", "presentation").strip().lower()
     if mode not in ("strict", "presentation", "hero"):
         return "presentation"

@@ -54,7 +54,7 @@ def main() -> int:
     )
     metrics = result.get("metrics", {})
     print(
-        f"OK — failure={metrics.get('failure_type')} "
+        f"OK, failure={metrics.get('failure_type')} "
         f"time={metrics.get('time_to_goal_s')}s passes={metrics.get('approved_passes', 0)}"
     )
     return 0

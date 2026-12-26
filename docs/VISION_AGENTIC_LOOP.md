@@ -16,22 +16,22 @@ Under trip deadline pressure, decide **when** an AV may overtake using **only vi
 
 ## Architecture
 
-- **Planner** — picks the next **needed** vision tool from `needed_tools(perception_summary, world_belief)` or proposes `pass|wait|replan|abort_pass`. No default tool queue.
-- **Critic** — rejects redundant tools and incomplete evidence; `check_pass_safety(dsl, …)` uses measured gaps/speeds only.
-- **Executor** — CARLA `VehicleControl` or kinematic step; then **post-step depth → `world_belief`**.
-- **Learning** — `mutate_from_failure` on collision/deadline miss (see `autopass/learning.py`).
+- **Planner**. Picks the next **needed** vision tool from `needed_tools(perception_summary, world_belief)` or proposes `pass|wait|replan|abort_pass`. No default tool queue.
+- **Critic**. Rejects redundant tools and incomplete evidence; `check_pass_safety(dsl, …)` uses measured gaps/speeds only.
+- **Executor**. CARLA `VehicleControl` or kinematic step; then **post-step depth → `world_belief`**.
+- **Learning** - `mutate_from_failure` on collision/deadline miss (see `autopass/learning.py`).
 
 ## Vision SSOT
 
-`autopass/perception_state.py` — decisions must not read `spec.lead.distance_m` or `spec.lead.speed_mps`. Spawn/orchestration may still use `ScenarioSpec` in CARLA NPC stepping.
+`autopass/perception_state.py` - decisions must not read `spec.lead.distance_m` or `spec.lead.speed_mps`. Spawn/orchestration may still use `ScenarioSpec` in CARLA NPC stepping.
 
 ## Tests that guard the claim
 
-- `pytest -q` — 199+ offline tests (SSOT, planner/critic, pass control lane targets).
-- `tests/test_perception_ssot.py` — wrong spec distances do not change pass/wait.
-- `tests/test_planner_critic.py` — agency and safety gates.
-- `tests/test_agentic_graph.py` — belief updates after execute.
-- `tests/test_pass_control_lane_target.py` — pass steers toward passing lane, not travel lane.
+- `pytest -q` - 199+ offline tests (SSOT, planner/critic, pass control lane targets).
+- `tests/test_perception_ssot.py` - wrong spec distances do not change pass/wait.
+- `tests/test_planner_critic.py` - agency and safety gates.
+- `tests/test_agentic_graph.py` - belief updates after execute.
+- `tests/test_pass_control_lane_target.py` - pass steers toward passing lane, not travel lane.
 
 ## Production defaults
 
@@ -43,7 +43,7 @@ Under trip deadline pressure, decide **when** an AV may overtake using **only vi
 | `AUTOPASS_PERCEPTION_BACKEND` | `carla` | Live sensors |
 | `AUTOPASS_CONTROL_MODE` | `vehicle` | CARLA VehicleControl |
 
-Control gains (`MAX_STEER`, lane-change blend) ship with **demo-safe defaults in code** — you should not need to tune env vars for hero videos. Optional `AUTOPASS_CARLA_*` overrides exist for ablations only.
+Control gains (`MAX_STEER`, lane-change blend) ship with **demo-safe defaults in code**, you should not need to tune env vars for hero videos. Optional `AUTOPASS_CARLA_*` overrides exist for ablations only.
 
 Trace field `metrics.agency` reports LLM rounds, vision-front steps, and critic/execute alignment.
 

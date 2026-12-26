@@ -1,5 +1,5 @@
 """
-AutoPass-Gen — agentic overtaking under deadline pressure.
+AutoPass-Gen, agentic overtaking under deadline pressure.
 
 Single entry point for the LangGraph stack: planner chooses vision tools,
 critic verifies against the environment, DSL updates iteratively on replan.

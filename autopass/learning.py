@@ -1,5 +1,5 @@
 """
-Closed-loop learning on the decision layer — scenario suite growth from failures.
+Closed-loop learning on the decision layer, scenario suite growth from failures.
 """
 from __future__ import annotations
 

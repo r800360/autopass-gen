@@ -48,7 +48,7 @@ DEFAULT_PHASE_MAX_S = {
 MIN_OVERTAKE_ELAPSED_S = 2.5
 # Lateral shift onto passing lane before leaving lane_change (map lane_id lags physics).
 PASSING_LANE_SHIFT_MIN_M = 2.0
-# Signed longitudinal margin (travel axis) before merge-back — hero pass uses 8–12 m.
+# Signed longitudinal margin (travel axis) before merge-back - hero pass uses 8–12 m.
 MERGE_CLEARANCE_M = 10.0
 # Consecutive ticks required for phase transitions / pass completion.
 PHASE_STABLE_TICKS = 5
@@ -1227,7 +1227,7 @@ def run_no_pass_follow(
 
 ) -> NoPassFollowResult:
 
-    """Hold behind lead — no lane change (no-pass baseline for hero video)."""
+    """Hold behind lead, no lane change (no-pass baseline for hero video)."""
 
     issues: List[str] = []
 

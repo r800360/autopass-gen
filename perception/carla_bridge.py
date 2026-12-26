@@ -1,4 +1,4 @@
-"""Legacy CARLA bridge — delegates to perception.carla_scenario (standard session path)."""
+"""Legacy CARLA bridge, delegates to perception.carla_scenario (standard session path)."""
 from __future__ import annotations
 
 from typing import Optional, Tuple

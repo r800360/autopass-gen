@@ -60,7 +60,7 @@ class BenchmarkCase:
 
 
 def carla_physical_key(map_name: str, case: BenchmarkCase) -> str:
-    """Stable CARLA layout id — urgency and policy do not change this."""
+    """Stable CARLA layout id, urgency and policy do not change this."""
     return f"{map_name}|{case.environment}|{case.base_demo_id}"
 
 
