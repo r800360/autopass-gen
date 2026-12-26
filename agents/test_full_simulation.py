@@ -1,5 +1,5 @@
 """
-Full End-to-End Simulation — Jupyter Notebook Cells
+Full End-to-End Simulation - Jupyter Notebook Cells
 ====================================================
 Simulates the ego vehicle visiting Navigate three times
 (Mode 1 → Mode 2 → Mode 3), calling every node in the graph
@@ -18,7 +18,7 @@ Copy each "# %%" block as a separate Jupyter cell.
 Make sure map_server.py is running: python map_server.py
 """
 
-# %% Cell 1 — Imports
+# %% Cell 1 - Imports
 import json
 import time
 import random
@@ -41,7 +41,7 @@ from autopassing import (
 )
 
 
-# %% Cell 2 — Mock builders
+# %% Cell 2 - Mock builders
 def make_fake_depth_result(
     front_car_distance=35.0,
     passing_lane_front_distance=120.0,
@@ -126,7 +126,7 @@ def print_step(step_num, title, msg_content):
 # exactly as LangGraph would. Each step prints the node's output message
 # and key state changes.
 
-# %% Cell 3 — Initialize state (travel request already extracted)
+# %% Cell 3 - Initialize state (travel request already extracted)
 # Skip extract_travel_request since it needs user interrupt.
 # We start with a pre-extracted request.
 state = {
@@ -135,7 +135,7 @@ state = {
     "goal": "Airport",
     "aggressive_level": "high",
     "original_aggressive_level": "high",
-    # Empty — triggers Mode 1
+    # Empty - triggers Mode 1
     "navigation_plan": [],
     "passing_signal": "",
     "passing_instructions": {"overtake_maneuver": [], "merge_back_maneuver": []},
@@ -169,7 +169,7 @@ print(f"  Aggressive level: {state['aggressive_level']}")
 print(f"  Navigation plan: {'empty' if not state['navigation_plan'] else 'exists'}")
 
 
-# %% Cell 4 — STEP 1: Navigate Mode 1 (Plan Route)
+# %% Cell 4 - STEP 1: Navigate Mode 1 (Plan Route)
 # Perception: slow front car at 35m, speed 10 m/s
 # Force passing_available=True by seeding random so probability check passes
 fake_perception_pass1 = make_fake_perception(
@@ -188,7 +188,7 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_perce
 
 state.update(result1)
 
-print_step(1, "NAVIGATE MODE 1 — Plan Route", result1["messages"][0].content)
+print_step(1, "NAVIGATE MODE 1 - Plan Route", result1["messages"][0].content)
 print(f"\n  Key outputs:")
 print(f"    navigation_plan: {len(state['navigation_plan'])} waypoints")
 for i, wp in enumerate(state["navigation_plan"]):
@@ -204,7 +204,7 @@ assert state["passing_available"] == True, "Expected passing_available=True for 
 assert route == "check_passing", "Expected route to passing checks!"
 
 
-# %% Cell 5 — STEP 2: Passing Subgraph (FIRST PASS — should APPROVE)
+# %% Cell 5 - STEP 2: Passing Subgraph (FIRST PASS, should APPROVE)
 # 2a: check_passing_lane_front
 #   Left side: car at 120m > 50m threshold, trend constant → APPROVE left
 fake_depth_pass1 = make_fake_depth_result(
@@ -273,7 +273,7 @@ print(f"    passing_signal: {state['passing_signal']}")
 assert state["passing_signal"] == "pass"
 
 
-# %% Cell 6 — STEP 3: Navigate Mode 2 (Generate Passing Plan)
+# %% Cell 6 - STEP 3: Navigate Mode 2 (Generate Passing Plan)
 # passing_signal="pass" triggers Mode 2
 # Navigate reads the pre-computed physics from state and asks
 # the LLM to plan the overtake maneuver + replan route.
@@ -282,7 +282,7 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_perce
 
 state.update(result2)
 
-print_step(3, "NAVIGATE MODE 2 — Generate Passing Plan", result2["messages"][0].content)
+print_step(3, "NAVIGATE MODE 2 - Generate Passing Plan", result2["messages"][0].content)
 print(f"\n  Key outputs:")
 print(f"    passing_instructions:")
 inst = state["passing_instructions"]
@@ -298,11 +298,11 @@ print(f"\n  Routing decision: → {route2}")
 assert route2 == "carla_executor", "Expected route to executor after Mode 2!"
 
 
-# %% Cell 7 — STEP 4: Carla Executor (Execute Pass, Reset, Loop Back)
+# %% Cell 7 - STEP 4: Carla Executor (Execute Pass, Reset, Loop Back)
 result_exec = carla_executor(state)
 state.update(result_exec)
 
-print_step(4, "CARLA EXECUTOR — Execute & Reset", result_exec["messages"][0].content)
+print_step(4, "CARLA EXECUTOR - Execute & Reset", result_exec["messages"][0].content)
 print(f"\n  Reset fields:")
 print(f"    passing_signal: '{state['passing_signal']}' (empty → Mode 3 next)")
 print(f"    passing_instructions: {state['passing_instructions']}")
@@ -315,7 +315,7 @@ print(f"\n  Routing decision: → {route_exec}")
 assert route_exec == "navigate", "Expected loop back to Navigate!"
 
 
-# %% Cell 8 — STEP 5: Navigate Mode 3 (Continue Driving — Second Front Car)
+# %% Cell 8 - STEP 5: Navigate Mode 3 (Continue Driving - Second Front Car)
 # State has: navigation_plan (exists), passing_signal="" → Mode 3
 # This time we detect another front car but the next hazard is very close
 # (not enough road to pass).
@@ -336,7 +336,7 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_perce
 
 state.update(result3)
 
-print_step(5, "NAVIGATE MODE 3 — Continue Driving", result3["messages"][0].content)
+print_step(5, "NAVIGATE MODE 3 - Continue Driving", result3["messages"][0].content)
 print(f"\n  Key outputs:")
 print(f"    current_waypoint_index: {state.get('current_waypoint_index')}")
 print(f"    current_position: {state.get('current_position')}")
@@ -355,7 +355,7 @@ assert state["passing_available"] == True, (
 assert route3 == "check_passing", "Expected route to passing checks!"
 
 
-# %% Cell 9 — STEP 6: Passing Subgraph (SECOND PASS — should FAIL at current lane)
+# %% Cell 9 - STEP 6: Passing Subgraph (SECOND PASS, should FAIL at current lane)
 # Front and back checkers will approve (passing lane is clear),
 # but analyze_current_lane will reject because not enough road.
 #
@@ -395,7 +395,7 @@ print(f"    checker_result: {state['checker_result']}")
 route_ck2 = route_after_checker(state)
 print(f"    Routing: → {route_ck2}")
 
-# 6d: analyze_current_lane — THIS SHOULD FAIL (not enough road)
+# 6d: analyze_current_lane - THIS SHOULD FAIL (not enough road)
 # Update sensor_data to match the scenario
 state["sensor_data"] = SensorData(
     front_car_distance=25.0,
@@ -420,7 +420,7 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_perce
     result_cl2 = analyze_current_lane(state)
 
 state.update(result_cl2)
-print_step("6d", "ANALYZE CURRENT LANE — NOT ENOUGH ROAD", result_cl2["messages"][0].content)
+print_step("6d", "ANALYZE CURRENT LANE - NOT ENOUGH ROAD", result_cl2["messages"][0].content)
 print(f"    current_lane_result: {state['current_lane_result']}")
 print(f"\n    Expected: disapprove (pass_distance=30m > available_distance=25m)")
 
@@ -436,7 +436,7 @@ print(f"    passing_signal: {state['passing_signal']}")
 assert state["passing_signal"] == "no_pass"
 
 
-# %% Cell 10 — STEP 7: Navigate Mode 2 (Handle No-Pass)
+# %% Cell 10 - STEP 7: Navigate Mode 2 (Handle No-Pass)
 # passing_signal="no_pass" triggers Mode 2 again, but this time
 # it just acknowledges and continues on the current plan.
 with patch("autopassing.capture_multi_frame_perception", return_value=fake_perception_mode3):
@@ -444,7 +444,7 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_perce
 
 state.update(result_nopass)
 
-print_step(7, "NAVIGATE MODE 2 — Handle No-Pass", result_nopass["messages"][0].content)
+print_step(7, "NAVIGATE MODE 2 - Handle No-Pass", result_nopass["messages"][0].content)
 print(f"\n  Key outputs:")
 print(f"    passing_available: {state['passing_available']}")
 print(f"    passing_instructions: {state['passing_instructions']}")
@@ -454,11 +454,11 @@ print(f"\n  Routing decision: → {route_final}")
 assert route_final == "carla_executor", "Expected route to executor after no_pass!"
 
 
-# %% Cell 11 — STEP 8: Executor after No-Pass
+# %% Cell 11 - STEP 8: Executor after No-Pass
 result_exec2 = carla_executor(state)
 state.update(result_exec2)
 
-print_step(8, "CARLA EXECUTOR — After No-Pass", result_exec2["messages"][0].content)
+print_step(8, "CARLA EXECUTOR - After No-Pass", result_exec2["messages"][0].content)
 print(f"\n  Reset fields:")
 print(f"    passing_signal: '{state['passing_signal']}'")
 print(f"    arrived: {state.get('arrived', False)}")
@@ -468,7 +468,7 @@ print(f"\n  Routing decision: → {route_exec2}")
 assert route_exec2 == "navigate", "Expected loop back to Navigate!"
 
 
-# %% Cell 12 — STEP 9: Mode 3 Driving Loop Until Arrival
+# %% Cell 12 - STEP 9: Mode 3 Driving Loop Until Arrival
 # Now we loop: Navigate Mode 3 → Executor → Navigate Mode 3 → ...
 # until the vehicle arrives at the destination.
 #

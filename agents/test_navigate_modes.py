@@ -1,5 +1,5 @@
 """
-Test Navigate Modes — Jupyter Notebook Cells
+Test Navigate Modes - Jupyter Notebook Cells
 =============================================
 Copy each "# %% [markdown]" and "# %%" block as a separate cell.
 Make sure map_server.py is running before testing Mode 1:
@@ -12,7 +12,7 @@ Make sure map_server.py is running before testing Mode 1:
 # a crafted state dict. This isolates each mode without running the
 # full graph (no interrupt, no checkpointer needed).
 
-# %% Cell 1 — Imports
+# %% Cell 1 - Imports
 import json
 import random
 import numpy as np
@@ -37,14 +37,14 @@ from autopassing import (
 # - `"low"` → 50% chance → triggers roughly half the time
 # - `"high"` → 90% chance → triggers most of the time
 
-# %% Cell 2 — Test Mode 1
+# %% Cell 2 - Test Mode 1
 mode1_state = {
     "travel_request": "Take me to the airport, I'm in a hurry",
     "starting_point": "Downtown Mall",
     "goal": "Airport",
     "aggressive_level": "high",
     "original_aggressive_level": "high",
-    # Empty — triggers Mode 1
+    # Empty - triggers Mode 1
     "navigation_plan": [],
     "passing_signal": "",
     "messages": [],
@@ -87,7 +87,7 @@ print(result1["messages"][0].content)
 # (`passing_target_velocity`, `passing_acceleration`, `passing_required_time`).
 # These would normally be computed by `analyze_current_lane` (Node 6).
 
-# %% Cell 3 — Test Mode 2 with passing_signal = "pass"
+# %% Cell 3 - Test Mode 2 with passing_signal = "pass"
 # Build a state that looks like it came from the passing subgraph
 # with an approved pass. We need: sensor_data, navigation_plan,
 # passing_side, goal, plus the pre-computed physics fields.
@@ -165,7 +165,7 @@ print(f"\n--- Message ---")
 print(result2a["messages"][0].content)
 
 
-# %% Cell 4 — Test Mode 2 with passing_signal = "no_pass"
+# %% Cell 4 - Test Mode 2 with passing_signal = "no_pass"
 mode2_nopass_state = {
     **mode2_pass_state,
     "passing_signal": "no_pass",
@@ -194,7 +194,7 @@ print(result2b["messages"][0].content)
 # - At each depth check interval, if a front car is detected,
 #   roll `random.random() < probability` to decide
 
-# %% Cell 5 — Test Mode 3: single step
+# %% Cell 5 - Test Mode 3: single step
 mode3_state = {
     "travel_request": "Take me to the airport",
     "starting_point": "Downtown Mall",
@@ -246,7 +246,7 @@ print(f"\n--- Message ---")
 print(result3["messages"][0].content)
 
 
-# %% Cell 6 — Test Mode 3: full driving loop until arrival
+# %% Cell 6 - Test Mode 3: full driving loop until arrival
 print("=" * 60)
 print("MODE 3: Full Driving Loop (simulate until arrival)")
 print("=" * 60)
@@ -287,7 +287,7 @@ while True:
         break
 
 
-# %% Cell 7 — Test Mode 3: post-pass resume
+# %% Cell 7 - Test Mode 3: post-pass resume
 print("=" * 60)
 print("MODE 3: Post-Pass Resume")
 print("=" * 60)
@@ -309,7 +309,7 @@ print(f"\n--- Message ---")
 print(result_resume["messages"][0].content)
 
 
-# %% Cell 8 — Test Mode 3 with urgency=0 (never triggers passing)
+# %% Cell 8 - Test Mode 3 with urgency=0 (never triggers passing)
 print("=" * 60)
 print("MODE 3: Urgency=0 (should never trigger passing)")
 print("=" * 60)
@@ -331,7 +331,7 @@ print(result_safe["messages"][0].content)
 
 
 # %% [markdown]
-# ## Test analyze_current_lane (Node 6) — Physics Checks
+# ## Test analyze_current_lane (Node 6) - Physics Checks
 # This node makes the final pass/no-pass decision using:
 # 1. Multi-frame perception (obstacles, distances, speeds)
 # 2. Road availability (pass_distance <= available_distance)
@@ -340,7 +340,7 @@ print(result_safe["messages"][0].content)
 # We use `unittest.mock.patch` to override `capture_multi_frame_perception`
 # so the node uses our controlled values instead of random dummy data.
 
-# %% Cell 9 — Helper: build a fake perception result
+# %% Cell 9 - Helper: build a fake perception result
 from unittest.mock import patch
 
 def make_fake_perception(
@@ -374,7 +374,7 @@ def make_fake_perception(
     }
 
 
-# %% Cell 10 — Test analyze_current_lane: normal scenario (passing take too much time)
+# %% Cell 10 - Test analyze_current_lane: normal scenario (passing take too much time)
 print("=" * 60)
 print("ANALYZE CURRENT LANE: Normal Scenario")
 print("=" * 60)
@@ -418,7 +418,7 @@ print(f"\n--- Reasoning ---")
 print(result_cl["messages"][0].content)
 
 
-# %% Cell 11 — Test analyze_current_lane: front car too fast (ego can't overtake)
+# %% Cell 11 - Test analyze_current_lane: front car too fast (ego can't overtake)
 print("=" * 60)
 print("ANALYZE CURRENT LANE: Front Car Too Fast")
 print("=" * 60)
@@ -453,12 +453,12 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_fast)
     result_fast = analyze_current_lane(fast_front_state)
 
 print(f"Result: {result_fast['current_lane_result']}")
-print(f"  (Expected: disapprove — ego avg speed < front car speed)")
+print(f"  (Expected: disapprove, ego avg speed < front car speed)")
 print(f"\n--- Reasoning ---")
 print(result_fast["messages"][0].content)
 
 
-# %% Cell 12 — Test analyze_current_lane: not enough road
+# %% Cell 12 - Test analyze_current_lane: not enough road
 print("=" * 60)
 print("ANALYZE CURRENT LANE: Not Enough Road")
 print("=" * 60)
@@ -495,12 +495,12 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_short
     result_short = analyze_current_lane(short_road_state)
 
 print(f"Result: {result_short['current_lane_result']}")
-print(f"  (Expected: disapprove — pass_distance > available_distance)")
+print(f"  (Expected: disapprove, pass_distance > available_distance)")
 print(f"\n--- Reasoning ---")
 print(result_short["messages"][0].content)
 
 
-# %% Cell 13 — Test analyze_current_lane: hazard detected
+# %% Cell 13 - Test analyze_current_lane: hazard detected
 print("=" * 60)
 print("ANALYZE CURRENT LANE: Hazard Detected")
 print("=" * 60)
@@ -533,6 +533,6 @@ with patch("autopassing.capture_multi_frame_perception", return_value=fake_hazar
     result_hazard = analyze_current_lane(hazard_state)
 
 print(f"Result: {result_hazard['current_lane_result']}")
-print(f"  (Expected: disapprove — hazard/obstacle detected)")
+print(f"  (Expected: disapprove, hazard/obstacle detected)")
 print(f"\n--- Reasoning ---")
 print(result_hazard["messages"][0].content)

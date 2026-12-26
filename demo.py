@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Student demo launcher — AutoPass integrated LangGraph + visual perception.
+Student demo launcher - AutoPass integrated LangGraph + visual perception.
 
 Usage:
   py -3 demo.py --mode quick          # ~30s, no API key (mock LLMs)

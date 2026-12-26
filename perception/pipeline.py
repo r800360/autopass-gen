@@ -162,6 +162,6 @@ def capture_multi_frame_perception(
 
 
 def _lane_density(seg_result: dict, depth_result: dict) -> float:
-  """Cars in passing lane within 100m — used by traffic-check tool."""
+  """Cars in passing lane within 100m, used by traffic-check tool."""
   cars = [c for c in depth_result.get("car_distances", []) if c["median_depth"] < 100]
   return len(cars) * 4.5 / max(1.0, 100.0)
